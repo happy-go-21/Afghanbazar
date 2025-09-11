@@ -1,0 +1,278 @@
+
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <title>ارسال نظرات | بازار افغانستان</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Tahoma', sans-serif;
+      direction: rtl;
+      color: #f0f0f0;
+      padding: 20px;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+    }
+
+    .top-tools {
+      position: fixed;
+      top: 15px;
+      right: 15px;
+      display: flex;
+      gap: 10px;
+      z-index: 999;
+    }
+
+    .top-tools button {
+      padding: 8px 14px;
+      border: none;
+      border-radius: 20px;
+      background-color: rgba(255,255,255,0.2);
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      transition: all 0.3s ease;
+    }
+
+    .top-tools button:hover {
+      background-color: rgba(255,255,255,0.4);
+    }
+
+    .section-box {
+      background-color: rgba(255, 255, 255, 0.1);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      padding: 20px;
+      margin-bottom: 30px;
+      backdrop-filter: blur(8px);
+    }
+
+    .section-box h2 {
+      margin-top: 0;
+      color: #ffffff;
+      font-size: 22px;
+      border-bottom: 1px solid rgba(255,255,255,0.3);
+      padding-bottom: 10px;
+    }
+
+    .nav-bar {
+      display: flex;
+      gap: 25px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .nav-bar a {
+      text-decoration: none;
+      font-weight: bold;
+      color: #ffffff;
+      padding: 8px 14px;
+      border-radius: 8px;
+      background-color: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.3);
+      box-shadow: 2px 2px 6px rgba(0,0,0,0.2);
+      transition: all 0.3s ease;
+    }
+
+    .nav-bar a:hover {
+      background-color: #ffffff;
+      color: #6a11cb;
+      border-color: #ffffff;
+    }
+
+    h1 {
+      text-align: center;
+      color: #ffffff;
+      font-size: 28px;
+      margin: 40px 0;
+    }
+
+    .form-container {
+      max-width: 600px;
+      margin: 0 auto;
+      background-color: rgba(255, 255, 255, 0.1);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      padding: 30px;
+      backdrop-filter: blur(8px);
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+      color: #ffffff;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-radius: 8px;
+      font-size: 16px;
+      background-color: rgba(255,255,255,0.1);
+      color: #fff;
+      transition: border-color 0.3s;
+      box-sizing: border-box;
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: rgba(255,255,255,0.7);
+    }
+
+    .form-group select option {
+      background-color: #2a2a2a;
+      color: #fff;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: #ffffff;
+    }
+
+    .submit-btn {
+      background-color: #ffffff;
+      color: #6a11cb;
+      padding: 12px 30px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.3s;
+      width: 100%;
+    }
+
+    .submit-btn:hover {
+      background-color: #f0f0f0;
+    }
+
+    .rating-stars {
+      display: flex;
+      gap: 5px;
+      margin-top: 10px;
+    }
+
+    .star {
+      font-size: 24px;
+      color: rgba(255,255,255,0.3);
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+
+    .star:hover,
+    .star.active {
+      color: #ffd700;
+    }
+
+    body.dark-mode {
+      background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%, #3a3a3a 100%);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-tools">
+    <button onclick="toggleLanguage()">🌐 زبان</button>
+    <button onclick="toggleTheme()">🌙 حالت</button>
+  </div>
+
+  <!-- منوی اصلی -->
+  <div class="section-box">
+    <h2>منوی اصلی</h2>
+    <div class="nav-bar">
+      <a href="index.html">🏠 خانه</a>
+      <a href="post.html">📝 ثبت آگهی</a>
+      <a href="login.html">🔐 ورود / ثبت‌نام</a>
+      <a href="about.html">ℹ️ درباره ما</a>
+      <a href="contact.html">📞 تماس با ما</a>
+      <a href="privacy.html">📜 قوانین و حریم خصوصی</a>
+      <a href="feedback.html">💬 ارسال نظرات</a>
+      <a href="products.html">🛍️ محصولات</a>
+    </div>
+  </div>
+
+  <h1>ارسال نظرات و پیشنهادات</h1>
+
+  <div class="form-container">
+    <form onsubmit="handleFeedback(event)">
+      <div class="form-group">
+        <label for="name">نام:</label>
+        <input type="text" id="name" name="name" placeholder="نام خود را وارد کنید" required>
+      </div>
+
+      <div class="form-group">
+        <label for="email">ایمیل:</label>
+        <input type="email" id="email" name="email" placeholder="ایمیل خود را وارد کنید" required>
+      </div>
+
+      <div class="form-group">
+        <label for="feedback-type">نوع پیام:</label>
+        <select id="feedback-type" name="feedback-type" required>
+          <option value="">انتخاب کنید</option>
+          <option value="suggestion">پیشنهاد</option>
+          <option value="complaint">شکایت</option>
+          <option value="compliment">تشکر</option>
+          <option value="bug-report">گزارش مشکل</option>
+          <option value="other">سایر</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>امتیاز شما به سایت:</label>
+        <div class="rating-stars">
+          <span class="star" onclick="setRating(1)">⭐</span>
+          <span class="star" onclick="setRating(2)">⭐</span>
+          <span class="star" onclick="setRating(3)">⭐</span>
+          <span class="star" onclick="setRating(4)">⭐</span>
+          <span class="star" onclick="setRating(5)">⭐</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="message">پیام شما:</label>
+        <textarea id="message" name="message" rows="6" placeholder="نظر، پیشنهاد یا مشکل خود را بنویسید" required></textarea>
+      </div>
+
+      <button type="submit" class="submit-btn">ارسال پیام</button>
+    </form>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    let userRating = 0;
+
+    function setRating(rating) {
+      userRating = rating;
+      const stars = document.querySelectorAll('.star');
+      stars.forEach((star, index) => {
+        if (index < rating) {
+          star.classList.add('active');
+        } else {
+          star.classList.remove('active');
+        }
+      });
+    }
+
+    function handleFeedback(event) {
+      event.preventDefault();
+      alert(`پیام شما با موفقیت ارسال شد! امتیاز: ${userRating} ستاره`);
+    }
+  </script>
+
+</body>
+</html>

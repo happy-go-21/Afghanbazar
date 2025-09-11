@@ -1,0 +1,183 @@
+
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <title>درباره ما | بازار افغانستان</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Tahoma', sans-serif;
+      direction: rtl;
+      color: #f0f0f0;
+      padding: 20px;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+    }
+
+    .top-tools {
+      position: fixed;
+      top: 15px;
+      right: 15px;
+      display: flex;
+      gap: 10px;
+      z-index: 999;
+    }
+
+    .top-tools button {
+      padding: 8px 14px;
+      border: none;
+      border-radius: 20px;
+      background-color: rgba(255,255,255,0.2);
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      transition: all 0.3s ease;
+    }
+
+    .top-tools button:hover {
+      background-color: rgba(255,255,255,0.4);
+    }
+
+    .section-box {
+      background-color: rgba(255, 255, 255, 0.1);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      padding: 20px;
+      margin-bottom: 30px;
+      backdrop-filter: blur(8px);
+    }
+
+    .section-box h2 {
+      margin-top: 0;
+      color: #ffffff;
+      font-size: 22px;
+      border-bottom: 1px solid rgba(255,255,255,0.3);
+      padding-bottom: 10px;
+    }
+
+    .nav-bar {
+      display: flex;
+      gap: 25px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .nav-bar a {
+      text-decoration: none;
+      font-weight: bold;
+      color: #ffffff;
+      padding: 8px 14px;
+      border-radius: 8px;
+      background-color: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.3);
+      box-shadow: 2px 2px 6px rgba(0,0,0,0.2);
+      transition: all 0.3s ease;
+    }
+
+    .nav-bar a:hover {
+      background-color: #ffffff;
+      color: #6a11cb;
+      border-color: #ffffff;
+    }
+
+    h1 {
+      text-align: center;
+      color: #ffffff;
+      font-size: 28px;
+      margin: 40px 0;
+    }
+
+    .about-section {
+      background-color: rgba(255, 255, 255, 0.1);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      padding: 25px;
+      margin-bottom: 20px;
+      backdrop-filter: blur(8px);
+    }
+
+    .about-section h2 {
+      color: #ffffff;
+      margin-top: 0;
+      border-bottom: 1px solid rgba(255,255,255,0.3);
+      padding-bottom: 10px;
+    }
+
+    .about-section p {
+      line-height: 1.8;
+      color: #f0f0f0;
+    }
+
+    .about-section ul {
+      padding-right: 20px;
+    }
+
+    .about-section li {
+      margin-bottom: 8px;
+      color: #f0f0f0;
+    }
+
+    body.dark-mode {
+      background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%, #3a3a3a 100%);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-tools">
+    <button onclick="toggleLanguage()">🌐 زبان</button>
+    <button onclick="toggleTheme()">🌙 حالت</button>
+  </div>
+
+  <!-- منوی اصلی -->
+  <div class="section-box">
+    <h2>منوی اصلی</h2>
+    <div class="nav-bar">
+      <a href="index.html">🏠 خانه</a>
+      <a href="post.html">📝 ثبت آگهی</a>
+      <a href="login.html">🔐 ورود / ثبت‌نام</a>
+      <a href="about.html">ℹ️ درباره ما</a>
+      <a href="contact.html">📞 تماس با ما</a>
+      <a href="privacy.html">📜 قوانین و حریم خصوصی</a>
+      <a href="feedback.html">💬 ارسال نظرات</a>
+      <a href="products.html">🛍️ محصولات</a>
+    </div>
+  </div>
+
+  <h1>درباره ما</h1>
+  
+  <div class="about-section">
+    <h2>ماموریت ما</h2>
+    <p>بازار افغانستان یک پلتفرم مدرن و کاربرپسند برای آگهی‌های رایگان است که هدف آن تسهیل خرید و فروش کالاها و خدمات در سراسر افغانستان می‌باشد.</p>
+  </div>
+  
+  <div class="about-section">
+    <h2>چرا بازار افغانستان؟</h2>
+    <ul>
+      <li>رایگان و آسان در استفاده</li>
+      <li>پشتیبانی از زبان فارسی</li>
+      <li>طراحی ریسپانسیو برای تمام دستگاه‌ها</li>
+      <li>امنیت و حفظ حریم خصوصی کاربران</li>
+      <li>پوشش تمام شهرهای افغانستان</li>
+    </ul>
+  </div>
+  
+  <div class="about-section">
+    <h2>تیم ما</h2>
+    <p>ما تیمی از افغان‌های مقیم داخل و خارج کشور هستیم که با هدف کمک به رشد اقتصادی و تجاری کشورمان این پلتفرم را ایجاد کرده‌ایم.</p>
+  </div>
+  
+  <div class="about-section">
+    <h2>چشم‌انداز</h2>
+    <p>ما قصد داریم بازار افغانستان را به بزرگترین و معتبرترین پلتفرم تجاری آنلاین افغانستان تبدیل کنیم که نه تنها در داخل کشور بلکه در سطح منطقه نیز شناخته شود.</p>
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>

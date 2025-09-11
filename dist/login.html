@@ -1,0 +1,309 @@
+
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <title>ورود / ثبت‌نام | بازار افغانستان</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Tahoma', sans-serif;
+      direction: rtl;
+      color: #f0f0f0;
+      padding: 20px;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+    }
+
+    .top-tools {
+      position: fixed;
+      top: 15px;
+      right: 15px;
+      display: flex;
+      gap: 10px;
+      z-index: 999;
+    }
+
+    .top-tools button {
+      padding: 8px 14px;
+      border: none;
+      border-radius: 20px;
+      background-color: rgba(255,255,255,0.2);
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      transition: all 0.3s ease;
+    }
+
+    .top-tools button:hover {
+      background-color: rgba(255,255,255,0.4);
+    }
+
+    .section-box {
+      background-color: rgba(255, 255, 255, 0.1);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      padding: 20px;
+      margin-bottom: 30px;
+      backdrop-filter: blur(8px);
+    }
+
+    .section-box h2 {
+      margin-top: 0;
+      color: #ffffff;
+      font-size: 22px;
+      border-bottom: 1px solid rgba(255,255,255,0.3);
+      padding-bottom: 10px;
+    }
+
+    .nav-bar {
+      display: flex;
+      gap: 25px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .nav-bar a {
+      text-decoration: none;
+      font-weight: bold;
+      color: #ffffff;
+      padding: 8px 14px;
+      border-radius: 8px;
+      background-color: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.3);
+      box-shadow: 2px 2px 6px rgba(0,0,0,0.2);
+      transition: all 0.3s ease;
+    }
+
+    .nav-bar a:hover {
+      background-color: #ffffff;
+      color: #6a11cb;
+      border-color: #ffffff;
+    }
+
+    h1 {
+      text-align: center;
+      color: #ffffff;
+      font-size: 28px;
+      margin: 40px 0;
+    }
+
+    .auth-container {
+      max-width: 500px;
+      margin: 0 auto;
+      background-color: rgba(255, 255, 255, 0.1);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      padding: 30px;
+      backdrop-filter: blur(8px);
+    }
+
+    .auth-tabs {
+      display: flex;
+      margin-bottom: 30px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      background-color: rgba(255,255,255,0.1);
+      color: #fff;
+      cursor: pointer;
+      transition: background-color 0.3s;
+      font-weight: bold;
+    }
+
+    .tab-btn:first-child {
+      border-radius: 8px 0 0 8px;
+    }
+
+    .tab-btn:last-child {
+      border-radius: 0 8px 8px 0;
+    }
+
+    .tab-btn.active {
+      background-color: #ffffff;
+      color: #6a11cb;
+    }
+
+    .auth-form {
+      display: none;
+    }
+
+    .auth-form.active {
+      display: block;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+      color: #ffffff;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-radius: 8px;
+      font-size: 16px;
+      background-color: rgba(255,255,255,0.1);
+      color: #fff;
+      transition: border-color 0.3s;
+    }
+
+    .form-group input::placeholder {
+      color: rgba(255,255,255,0.7);
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: #ffffff;
+    }
+
+    .submit-btn {
+      background-color: #ffffff;
+      color: #6a11cb;
+      padding: 12px 30px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.3s;
+      width: 100%;
+    }
+
+    .submit-btn:hover {
+      background-color: #f0f0f0;
+    }
+
+    .forgot-password {
+      display: block;
+      text-align: center;
+      margin-top: 15px;
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .forgot-password:hover {
+      text-decoration: underline;
+    }
+
+    body.dark-mode {
+      background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%, #3a3a3a 100%);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-tools">
+    <button onclick="toggleLanguage()">🌐 زبان</button>
+    <button onclick="toggleTheme()">🌙 حالت</button>
+  </div>
+
+  <!-- منوی اصلی -->
+  <div class="section-box">
+    <h2>منوی اصلی</h2>
+    <div class="nav-bar">
+      <a href="index.html">🏠 خانه</a>
+      <a href="post.html">📝 ثبت آگهی</a>
+      <a href="login.html">🔐 ورود / ثبت‌نام</a>
+      <a href="about.html">ℹ️ درباره ما</a>
+      <a href="contact.html">📞 تماس با ما</a>
+      <a href="privacy.html">📜 قوانین و حریم خصوصی</a>
+      <a href="feedback.html">💬 ارسال نظرات</a>
+      <a href="products.html">🛍️ محصولات</a>
+    </div>
+  </div>
+
+  <h1>ورود / ثبت‌نام</h1>
+  
+  <div class="auth-container">
+    <div class="auth-tabs">
+      <button class="tab-btn active" onclick="switchTab('login')">ورود</button>
+      <button class="tab-btn" onclick="switchTab('register')">ثبت‌نام</button>
+    </div>
+    
+    <!-- Login Form -->
+    <div id="login-form" class="auth-form active">
+      <form>
+        <div class="form-group">
+          <label for="login-email">ایمیل یا نام کاربری:</label>
+          <input type="text" id="login-email" name="email" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="login-password">رمز عبور:</label>
+          <input type="password" id="login-password" name="password" required>
+        </div>
+        
+        <button type="submit" class="submit-btn">ورود</button>
+        <a href="#" class="forgot-password">رمز عبور را فراموش کرده‌اید؟</a>
+      </form>
+    </div>
+    
+    <!-- Register Form -->
+    <div id="register-form" class="auth-form">
+      <form>
+        <div class="form-group">
+          <label for="reg-name">نام کامل:</label>
+          <input type="text" id="reg-name" name="name" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="reg-email">ایمیل:</label>
+          <input type="email" id="reg-email" name="email" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="reg-phone">شماره تماس:</label>
+          <input type="tel" id="reg-phone" name="phone" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="reg-password">رمز عبور:</label>
+          <input type="password" id="reg-password" name="password" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="reg-confirm">تکرار رمز عبور:</label>
+          <input type="password" id="reg-confirm" name="confirm-password" required>
+        </div>
+        
+        <div class="form-group">
+          <label style="display: flex; align-items: center; gap: 10px;">
+            <input type="checkbox" required>
+            <span>با <a href="privacy.html" style="color: #ffffff;">قوانین و حریم خصوصی</a> موافقم</span>
+          </label>
+        </div>
+        
+        <button type="submit" class="submit-btn">ثبت‌نام</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    function switchTab(tab) {
+      // Remove active class from all tabs and forms
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      document.querySelectorAll('.auth-form').forEach(form => form.classList.remove('active'));
+      
+      // Add active class to clicked tab and corresponding form
+      event.target.classList.add('active');
+      document.getElementById(tab + '-form').classList.add('active');
+    }
+  </script>
+
+</body>
+</html>
