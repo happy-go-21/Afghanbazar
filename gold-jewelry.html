@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>طلا و جواهرات - بازار افغانستان</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .product-card {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 12px;
+      padding: 20px;
+      backdrop-filter: blur(8px);
+      transition: transform 0.3s ease;
+      margin-bottom: 20px;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      background: rgba(255,255,255,0.15);
+    }
+
+    .buy-button {
+      background: linear-gradient(145deg, #FFD700, #FFA000);
+      color: #333;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      margin-top: 10px;
+      transition: all 0.3s ease;
+    }
+
+    .buy-button:hover {
+      background: linear-gradient(145deg, #FFA000, #FFD700);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(255, 215, 0, 0.4);
+    }
+
+    /* Fluid shapes styling */
+    .circle-item {
+      background: linear-gradient(135deg, 
+        rgba(255, 215, 0, 0.9) 0%,
+        rgba(255, 193, 7, 0.8) 25%,
+        rgba(255, 152, 0, 0.7) 50%,
+        rgba(255, 87, 34, 0.8) 75%,
+        rgba(233, 30, 99, 0.9) 100%);
+      border-radius: 40% 60% 60% 40%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .product-price {
+      color: #FFD700 !important;
+      text-shadow: 0 0 5px rgba(255, 215, 0, 0.5);
+    }
+
+    /* دکمه بازگشت */
+    .back-button {
+      position: fixed;
+      top: 80px;
+      left: 15px;
+      padding: 10px 15px;
+      background: linear-gradient(145deg, rgba(255,255,255,0.2), rgba(255,255,255,0.1));
+      border: 2px solid rgba(255,255,255,0.3);
+      border-radius: 25px;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      transition: all 0.3s ease;
+      backdrop-filter: blur(8px);
+      z-index: 998;
+      font-size: 14px;
+    }
+
+    .back-button:hover {
+      background: linear-gradient(145deg, rgba(255,255,255,0.3), rgba(255,255,255,0.2));
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.4);
+    }
+  </style>
+</head>
+<body>
+
+  <button onclick="window.location.href='index.html'" class="back-button">⬅️ بازگشت</button>
+
+  <div class="top-tools">
+    <button onclick="toggleLanguage()">🌐 زبان</button>
+    <button onclick="toggleTheme()">🌙 حالت</button>
+  </div>
+
+  <div class="section-box">
+    <h2>💎 طلا و جواهرات</h2>
+    <p>بهترین طلا و جواهرات با کیفیت تضمینی</p>
+    
+    <div class="products-grid">
+      <div class="product-card" data-city="kabul">
+        <div class="product-image">💍</div>
+        <div class="product-title">انگشتر طلای زنانه</div>
+        <div class="product-price">قیمت: ۲۵,۰۰۰ افغانی</div>
+        <div class="product-location">📍 کابل</div>
+        <div class="product-desc">انگشتر طلای ۱۸ عیار با نگین اصل</div>
+        <button class="buy-button" onclick="buyProduct('انگشتر طلای زنانه', '۲۵,۰۰۰ افغانی', 'کابل')">💬 تماس با فروشنده</button>
+      </div>
+
+      <div class="product-card" data-city="herat">
+        <div class="product-image">📿</div>
+        <div class="product-title">گردنبند طلا</div>
+        <div class="product-price">قیمت: ۴۵,۰۰۰ افغانی</div>
+        <div class="product-location">📍 هرات</div>
+        <div class="product-desc">گردنبند طلای ظریف و زیبا</div>
+        <button class="buy-button" onclick="buyProduct('گردنبند طلا', '۴۵,۰۰۰ افغانی', 'هرات')">💬 تماس با فروشنده</button>
+      </div>
+
+      <div class="product-card" data-city="mazar">
+        <div class="product-image">👂</div>
+        <div class="product-title">گوشواره الماس</div>
+        <div class="product-price">قیمت: ۸۵,۰۰۰ افغانی</div>
+        <div class="product-location">📍 مزار شریف</div>
+        <div class="product-desc">گوشواره با الماس اصل و طلای خالص</div>
+        <button class="buy-button" onclick="buyProduct('گوشواره الماس', '۸۵,۰۰۰ افغانی', 'مزار شریف')">💬 تماس با فروشنده</button>
+      </div>
+
+      <div class="product-card" data-city="kandahar">
+        <div class="product-image">⌚</div>
+        <div class="product-title">ساعت طلا مردانه</div>
+        <div class="product-price">قیمت: ۱۲۰,۰۰۰ افغانی</div>
+        <div class="product-location">📍 قندهار</div>
+        <div class="product-desc">ساعت مچی طلا با موتور سوئیسی</div>
+        <button class="buy-button" onclick="buyProduct('ساعت طلا مردانه', '۱۲۰,۰۰۰ افغانی', 'قندهار')">💬 تماس با فروشنده</button>
+      </div>
+
+      <div class="product-card" data-city="nangarhar">
+        <div class="product-image">💎</div>
+        <div class="product-title">سرویس طلا عروس</div>
+        <div class="product-price">قیمت: ۲۵۰,۰۰۰ افغانی</div>
+        <div class="product-location">📍 ننگرهار</div>
+        <div class="product-desc">سرویس کامل طلا برای عروس</div>
+        <button class="buy-button" onclick="buyProduct('سرویس طلا عروس', '۲۵۰,۰۰۰ افغانی', 'ننگرهار')">💬 تماس با فروشنده</button>
+      </div>
+
+      <div class="product-card" data-city="ghazni">
+        <div class="product-image">🏺</div>
+        <div class="product-title">ظروف طلا سنتی</div>
+        <div class="product-price">قیمت: ۱۸۰,۰۰۰ افغانی</div>
+        <div class="product-location">📍 غزنی</div>
+        <div class="product-desc">ظروف طلای دست‌ساز با نقوش سنتی</div>
+        <button class="buy-button" onclick="buyProduct('ظروف طلا سنتی', '۱۸۰,۰۰۰ افغانی', 'غزنی')">💬 تماس با فروشنده</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

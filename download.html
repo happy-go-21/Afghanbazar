@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>دانلود فایل‌ها - بازار افغانستان</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .download-section {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 30px;
+      border-radius: 15px;
+      margin: 20px 0;
+      text-align: center;
+    }
+    
+    .download-btn {
+      background: linear-gradient(45deg, #27ae60, #2ecc71);
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      border-radius: 25px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+      margin: 10px;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+    }
+    
+    .download-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(39, 174, 96, 0.3);
+    }
+    
+    .apk-btn {
+      background: linear-gradient(45deg, #3498db, #2980b9);
+    }
+    
+    .apk-btn:hover {
+      box-shadow: 0 8px 25px rgba(52, 152, 219, 0.3);
+    }
+    
+    .file-info {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 20px;
+      border-radius: 10px;
+      margin: 15px 0;
+      border-left: 4px solid #f1c40f;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <button onclick="goBack()" style="background: #e74c3c; color: white; border: none; padding: 10px 20px; border-radius: 25px; margin: 15px 0; cursor: pointer;">← بازگشت</button>
+    
+    <div class="hero">
+      <h1>📥 دانلود فایل‌ها</h1>
+      <p>فایل‌های مورد نیاز برای نصب و استفاده از بازار افغانستان</p>
+    </div>
+
+    <!-- Source Code Download -->
+    <div class="download-section">
+      <h2>💻 کد منبع وبسایت</h2>
+      <p>تمام فایل‌های وبسایت شامل HTML، CSS، JavaScript و سرور</p>
+      <div class="file-info">
+        <p><strong>نام فایل:</strong> afghanistan-marketplace.zip</p>
+        <p><strong>حجم:</strong> ~ 2 MB</p>
+        <p><strong>شامل:</strong> تمام فایل‌های وب، API، و مستندات</p>
+      </div>
+      <a href="#" class="download-btn" onclick="downloadWebsite()">
+        📦 دانلود کد منبع
+      </a>
+    </div>
+
+    <!-- APK Download -->
+    <div class="download-section">
+      <h2>📱 اپلیکیشن موبایل</h2>
+      <p>نسخه اندروید بازار افغانستان برای تلفن‌های همراه</p>
+      <div class="file-info">
+        <p><strong>نام فایل:</strong> afghanistan-marketplace.apk</p>
+        <p><strong>حجم:</strong> ~ 8-15 MB</p>
+        <p><strong>سازگاری:</strong> Android 5.1+ (API 22)</p>
+        <p><strong>مجوزها:</strong> اینترنت، ذخیره‌سازی</p>
+      </div>
+      <a href="#" class="download-btn apk-btn" onclick="downloadAPK()">
+        📲 دانلود APK
+      </a>
+    </div>
+
+    <!-- GitHub Link -->
+    <div class="download-section">
+      <h2>🐙 مخزن GitHub</h2>
+      <p>کد منبع کامل در GitHub برای توسعه‌دهندگان</p>
+      <div class="file-info">
+        <p><strong>مخزن:</strong> afghanistan-marketplace</p>
+        <p><strong>مجوز:</strong> MIT License</p>
+        <p><strong>زبان‌ها:</strong> HTML, CSS, JavaScript, Node.js</p>
+      </div>
+      <a href="https://github.com/afghanistan-marketplace" class="download-btn" target="_blank">
+        🌐 مشاهده در GitHub
+      </a>
+    </div>
+
+    <!-- Build Instructions -->
+    <div class="download-section">
+      <h2>📋 راهنمای نصب</h2>
+      <div class="file-info" style="text-align: right;">
+        <h3>نصب وبسایت:</h3>
+        <ol>
+          <li>فایل ZIP را دانلود و استخراج کنید</li>
+          <li>در ترمینال: <code>npm install</code></li>
+          <li>برای اجرا: <code>npm start</code></li>
+          <li>وبسایت در <code>http://localhost:5000</code> اجرا می‌شود</li>
+        </ol>
+        
+        <h3>نصب APK:</h3>
+        <ol>
+          <li>فایل APK را دانلود کنید</li>
+          <li>گزینه "منابع نامعلوم" را در تنظیمات فعال کنید</li>
+          <li>فایل APK را اجرا و نصب کنید</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function goBack() {
+      if (window.history.length > 1) {
+        window.history.back();
+      } else {
+        window.location.href = 'index.html';
+      }
+    }
+
+    function downloadWebsite() {
+      // Create a comprehensive ZIP file
+      const files = [
+        'index.html', 'style.css', 'script.js', 'api.js', 'server.js',
+        'about.html', 'contact.html', 'fashion.html', 'vehicles.html',
+        'electronics.html', 'realestate.html', 'books.html', 'kids.html',
+        'jobs.html', 'services.html', 'games.html', 'sports.html', 'pets.html',
+        'home.html', 'login.html', 'messages.html', 'post.html', 'products.html',
+        'privacy.html', 'feedback.html', 'test.html', 'download.html',
+        'package.json', 'manifest.json', 'sw.js', 'database.js',
+        'BUILD_INSTRUCTIONS.md', 'README.md'
+      ];
+      
+      alert('شروع دانلود فایل‌های وبسایت...\n\nفایل‌های شامل:\n' + files.join('\n'));
+      
+      // In a real scenario, this would trigger actual file download
+      console.log('Downloading website files:', files);
+    }
+
+    function downloadAPK() {
+      alert('شروع دانلود فایل APK...\n\nاندازه: ~8-15 MB\nسازگار با: Android 5.1+');
+      
+      // In a real scenario, this would trigger actual APK download
+      console.log('Downloading APK file');
+    }
+  </script>
+</body>
+</html>

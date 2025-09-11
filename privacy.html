@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <title>قوانین و حریم خصوصی | بازار افغانستان</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Tahoma', sans-serif;
+      direction: rtl;
+      color: #f0f0f0;
+      padding: 20px;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+    }
+
+    .top-tools {
+      position: fixed;
+      top: 15px;
+      right: 15px;
+      display: flex;
+      gap: 10px;
+      z-index: 999;
+    }
+
+    .top-tools button {
+      padding: 8px 14px;
+      border: none;
+      border-radius: 20px;
+      background-color: rgba(255,255,255,0.2);
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      transition: all 0.3s ease;
+    }
+
+    .top-tools button:hover {
+      background-color: rgba(255,255,255,0.4);
+    }
+
+    .section-box {
+      background-color: rgba(255, 255, 255, 0.1);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      padding: 20px;
+      margin-bottom: 30px;
+      backdrop-filter: blur(8px);
+    }
+
+    .section-box h2 {
+      margin-top: 0;
+      color: #ffffff;
+      font-size: 22px;
+      border-bottom: 1px solid rgba(255,255,255,0.3);
+      padding-bottom: 10px;
+    }
+
+    .nav-bar {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+      margin-top: 10px;
+    }
+    
+    @media (max-width: 768px) {
+      .nav-bar {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 3px;
+      }
+      
+      .nav-bar a {
+        padding: 6px 4px;
+        font-size: 10px;
+        text-align: center;
+      }
+    }
+
+    .nav-bar a {
+      text-decoration: none;
+      font-weight: bold;
+      color: #ffffff;
+      padding: 8px 5px;
+      border-radius: 6px;
+      background-color: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.3);
+      box-shadow: 2px 2px 6px rgba(0,0,0,0.2);
+      transition: all 0.3s ease;
+      font-size: 11px;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-bar a:hover {
+      background-color: #ffffff;
+      color: #6a11cb;
+      border-color: #ffffff;
+    }
+
+    h1 {
+      text-align: center;
+      color: #ffffff;
+      font-size: 28px;
+      margin: 40px 0;
+    }
+
+    .privacy-section {
+      background-color: rgba(255, 255, 255, 0.1);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      padding: 25px;
+      margin-bottom: 20px;
+      backdrop-filter: blur(8px);
+    }
+
+    .privacy-section h3 {
+      color: #ffffff;
+      margin-top: 0;
+      border-bottom: 1px solid rgba(255,255,255,0.3);
+      padding-bottom: 10px;
+    }
+
+    .privacy-section p, .privacy-section li {
+      line-height: 1.8;
+      color: #f0f0f0;
+    }
+
+    .privacy-section ul {
+      padding-right: 20px;
+    }
+
+    body.dark-mode {
+      background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%, #3a3a3a 100%);
+    }
+
+    /* New styles for random products section */
+    .circle-list {
+      display: flex;
+      gap: 15px;
+      overflow-x: auto;
+      padding-bottom: 15px;
+    }
+
+    .circle-list a {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      color: #ffffff;
+      background-color: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 12px;
+      padding: 10px;
+      min-width: 120px;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .circle-list a:hover {
+      background-color: rgba(255, 255, 255, 0.3);
+      transform: translateY(-5px);
+    }
+
+    .circle-list img {
+      width: 80px;
+      height: 80px;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      object-fit: cover;
+    }
+
+    .circle-list p {
+      font-size: 12px;
+      margin: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-tools">
+    <button onclick="toggleLanguage()">🌐 زبان</button>
+    <button onclick="toggleTheme()">🌙 حالت</button>
+  </div>
+
+  <!-- منوی اصلی -->
+  <div class="section-box">
+    <h2>منوی اصلی</h2>
+    <div class="nav-bar">
+      <a href="index.html">🏠 خانه</a>
+      <a href="post.html">📝 ثبت آگهی</a>
+      <a href="login.html">🔐 ورود / ثبت‌نام</a>
+      <a href="about.html">ℹ️ درباره ما</a>
+      <a href="contact.html">📞 تماس با ما</a>
+      <a href="privacy.html">📜 قوانین و حریم خصوصی</a>
+      <a href="feedback.html">💬 ارسال نظرات</a>
+      <a href="products.html">🛍️ محصولات</a>
+      <a href="services.html">🛠️ خدمات</a>
+    </div>
+  </div>
+
+  <!-- محصولات تصادفی -->
+  <div class="section-box">
+    <h2>آخرین آگهی‌ها</h2>
+    <div id="randomProducts" class="circle-list">
+      <!-- محصولات تصادفی اینجا نمایش داده می‌شوند -->
+    </div>
+  </div>
+
+  <h1>قوانین و حریم خصوصی</h1>
+
+  <div class="privacy-section">
+    <h3>شرایط استفاده</h3>
+    <p>با استفاده از بازار افغانستان، شما با شرایط زیر موافقت می‌کنید:</p>
+    <ul>
+      <li>ثبت آگهی‌های صادقانه و قانونی</li>
+      <li>عدم استفاده از زبان نامناسب</li>
+      <li>احترام به سایر کاربران</li>
+      <li>رعایت قوانین کشور</li>
+    </ul>
+  </div>
+
+  <div class="privacy-section">
+    <h3>حریم خصوصی</h3>
+    <p>ما متعهد به حفظ حریم خصوصی شما هستیم:</p>
+    <ul>
+      <li>اطلاعات شخصی شما محفوظ نگهداری می‌شود</li>
+      <li>بدون اجازه شما اطلاعاتتان را به اشخاص ثالث ندهیم</li>
+      <li>امنیت داده‌ها اولویت ماست</li>
+      <li>حق حذف حساب کاربری را دارید</li>
+    </ul>
+  </div>
+
+  <div class="privacy-section">
+    <h3>قوانین ثبت آگهی</h3>
+    <p>آگهی‌های زیر مجاز نیستند:</p>
+    <ul>
+      <li>فروش مواد غیرقانونی</li>
+      <li>آگهی‌های کلاهبردارانه</li>
+      <li>محتوای نامناسب</li>
+      <li>آگهی‌های جعلی</li>
+    </ul>
+  </div>
+
+  <div class="privacy-section">
+    <h3>تماس با ما</h3>
+    <p>اگر سؤالی درباره قوانین دارید، از طریق صفحه <a href="contact.html" style="color: #ffffff;">تماس با ما</a> با ما در ارتباط باشید.</p>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    // Function to simulate fetching and displaying random products
+    function displayRandomProducts() {
+      const products = [
+        { id: 1, name: "لپ تاپ قدرتمند", image: "https://via.placeholder.com/150/FF5733/FFFFFF?text=Laptop" },
+        { id: 2, name: "موبایل جدید", image: "https://via.placeholder.com/150/33FF57/FFFFFF?text=Mobile" },
+        { id: 3, name: "تبلت ارزان", image: "https://via.placeholder.com/150/3357FF/FFFFFF?text=Tablet" },
+        { id: 4, name: "هدفون بی‌سیم", image: "https://via.placeholder.com/150/F5FF33/000000?text=Headphones" },
+        { id: 5, name: "دوربین عکاسی", image: "https://via.placeholder.com/150/FF33F5/FFFFFF?text=Camera" },
+        { id: 6, name: "ساعت هوشمند", image: "https://via.placeholder.com/150/33FFF5/000000?text=Smartwatch" },
+        { id: 7, name: "لپ تاپ گیمینگ", image: "https://via.placeholder.com/150/8D33FF/FFFFFF?text=Gaming+Laptop" },
+        { id: 8, name: "کتابخوان الکترونیکی", image: "https://via.placeholder.com/150/FF8D33/FFFFFF?text=E-reader" }
+      ];
+
+      // Shuffle the products array
+      for (let i = products.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [products[i], products[j]] = [products[j], products[i]];
+      }
+
+      // Display the first 5 products
+      const randomProductsContainer = document.getElementById('randomProducts');
+      randomProductsContainer.innerHTML = ''; // Clear previous products
+
+      products.slice(0, 5).forEach(product => {
+        const productElement = document.createElement('a');
+        productElement.href = `#product-${product.id}`; // Link to product detail
+        productElement.classList.add('product-item');
+        productElement.innerHTML = `
+          <img src="${product.image}" alt="${product.name}">
+          <p>${product.name}</p>
+        `;
+        randomProductsContainer.appendChild(productElement);
+      });
+    }
+
+    // Call the function to display products when the page loads
+    window.onload = () => {
+      displayRandomProducts();
+    };
+
+    // Placeholder functions for language and theme toggle
+    function toggleLanguage() {
+      alert("تغییر زبان در حال پیاده‌سازی است!");
+    }
+
+    function toggleTheme() {
+      document.body.classList.toggle('dark-mode');
+      const themeButton = document.querySelector('.top-tools button[onclick="toggleTheme()"]');
+      if (document.body.classList.contains('dark-mode')) {
+        themeButton.innerHTML = '☀️ حالت';
+      } else {
+        themeButton.innerHTML = '🌙 حالت';
+      }
+    }
+  </script>
+</body>
+</html>

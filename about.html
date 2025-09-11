@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <title>درباره ما | بازار افغانستان</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="api.js"></script>
+  <script src="script.js"></script>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Tahoma', sans-serif;
+      direction: rtl;
+      color: #f0f0f0;
+      padding: 20px;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+    }
+
+    .top-tools {
+      position: fixed;
+      top: 15px;
+      left: 15px;
+      display: flex;
+      gap: 8px;
+      z-index: 999;
+    }
+
+    .top-tools button {
+      padding: 8px 14px;
+      border: none;
+      border-radius: 20px;
+      background-color: rgba(255,255,255,0.2);
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      transition: all 0.3s ease;
+    }
+
+    .top-tools button:hover {
+      background-color: rgba(255,255,255,0.4);
+    }
+
+    .section-box {
+      background-color: rgba(255, 255, 255, 0.1);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      padding: 20px;
+      margin-bottom: 30px;
+      backdrop-filter: blur(8px);
+    }
+
+    .section-box h2 {
+      margin-top: 0;
+      color: #ffffff;
+      font-size: 22px;
+      border-bottom: 1px solid rgba(255,255,255,0.3);
+      padding-bottom: 10px;
+    }
+
+    .nav-bar {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 768px) {
+      .nav-bar {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 3px;
+      }
+
+      .nav-bar a {
+        padding: 6px 4px;
+        font-size: 10px;
+        text-align: center;
+      }
+    }
+
+    .nav-bar a {
+      text-decoration: none;
+      font-weight: bold;
+      color: #ffffff;
+      padding: 8px 5px;
+      border-radius: 6px;
+      background-color: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.3);
+      box-shadow: 2px 2px 6px rgba(0,0,0,0.2);
+      transition: all 0.3s ease;
+      font-size: 11px;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-bar a:hover {
+      background-color: #ffffff;
+      color: #6a11cb;
+      border-color: #ffffff;
+    }
+
+    h1 {
+      text-align: center;
+      color: #ffffff;
+      font-size: 28px;
+      margin: 40px 0;
+    }
+
+    .about-section {
+      background-color: rgba(255, 255, 255, 0.1);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      padding: 25px;
+      margin-bottom: 20px;
+      backdrop-filter: blur(8px);
+    }
+
+    .about-section h2 {
+      color: #ffffff;
+      margin-top: 0;
+      border-bottom: 1px solid rgba(255,255,255,0.3);
+      padding-bottom: 10px;
+    }
+
+    .about-section p {
+      line-height: 1.8;
+      color: #f0f0f0;
+    }
+
+    .about-section ul {
+      padding-right: 20px;
+    }
+
+    .about-section li {
+      margin-bottom: 8px;
+      color: #f0f0f0;
+    }
+
+    body.dark-mode {
+      background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%, #3a3a3a 100%);
+    }
+
+    .circle-list {
+      display: flex;
+      overflow-x: auto;
+      gap: 15px;
+      padding-bottom: 10px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255,255,255,0.3) transparent;
+    }
+
+    .circle-list::-webkit-scrollbar {
+      height: 8px;
+    }
+
+    .circle-list::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .circle-list::-webkit-scrollbar-thumb {
+      background-color: rgba(255,255,255,0.3);
+      border-radius: 10px;
+    }
+
+    .product-item {
+      flex: 0 0 auto;
+      width: 120px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      color: #f0f0f0;
+      transition: transform 0.3s ease;
+    }
+
+    .product-item:hover {
+      transform: translateY(-5px);
+    }
+
+    .product-item img {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid rgba(255,255,255,0.4);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .product-item p {
+      margin-top: 8px;
+      font-size: 12px;
+      text-align: center;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <button onclick="window.location.href='index.html'" class="back-button">⬅️ بازگشت</button>
+
+  <div class="top-tools">
+    <button onclick="toggleLanguage()">🌐 زبان</button>
+    <button onclick="toggleTheme()">🌙 حالت</button>
+  </div>
+
+  <!-- منوی اصلی -->
+  <div class="section-box">
+      <h2>منوی اصلی</h2>
+      <div class="nav-bar">
+        <a href="index.html">🏠 خانه</a>
+        <a href="post.html">📝 ثبت آگهی</a>
+        <a href="login.html">🔐 ورود / ثبت‌نام</a>
+        <a href="about.html">ℹ️ درباره ما</a>
+        <a href="contact.html">📞 تماس با ما</a>
+        <a href="privacy.html">📜 قوانین و حریم خصوصی</a>
+        <a href="feedback.html">💬 ارسال نظرات</a>
+        <a href="products.html">🛍️ محصولات</a>
+        <a href="services.html">🛠️ خدمات</a>
+      </div>
+    </div>
+
+    <!-- محصولات تصادفی -->
+    <div class="section-box">
+      <h2>آخرین آگهی‌ها</h2>
+      <div id="randomProducts" class="circle-list">
+        <!-- محصولات تصادفی اینجا نمایش داده می‌شوند -->
+      </div>
+    </div>
+
+  <h1>درباره ما</h1>
+
+  <div class="about-section">
+    <h2>ماموریت ما</h2>
+    <p>بازار افغانستان یک پلتفرم مدرن و کاربرپسند برای آگهی‌های رایگان است که هدف آن تسهیل خرید و فروش کالاها و خدمات در سراسر افغانستان می‌باشد.</p>
+  </div>
+
+  <div class="about-section">
+    <h2>چرا بازار افغانستان؟</h2>
+    <p>بازار افغانستان یک پلتفرم مدرن و کاربرپسند برای آگهی‌های رایگان است که هدف آن تسهیل خرید و فروش کالاها و خدمات در سراسر افغانستان می‌باشد.</p>
+    <ul>
+      <li>رایگان و آسان در استفاده</li>
+      <li>پشتیبانی از زبان فارسی</li>
+      <li>طراحی ریسپانسیو برای تمام دستگاه‌ها</li>
+      <li>امنیت و حفظ حریم خصوصی کاربران</li>
+      <li>پوشش تمام شهرهای افغانستان</li>
+    </ul>
+  </div>
+
+  <div class="about-section">
+    <h2>تیم ما</h2>
+    <p>ما تیمی از افغان‌های مقیم داخل و خارج کشور هستیم که با هدف کمک به رشد اقتصادی و تجاری کشورمان این پلتفرم را ایجاد کرده‌ایم.</p>
+  </div>
+
+  <div class="about-section">
+    <h2>چشم‌انداز</h2>
+    <p>ما قصد داریم بازار افغانستان را به بزرگترین و معتبرترین پلتفرم تجاری آنلاین افغانستان تبدیل کنیم که نه تنها در داخل کشور بلکه در سطح منطقه نیز شناخته شود.</p>
+  </div>
+
+  <script>
+    // Function to toggle language
+    function toggleLanguage() {
+      const currentLang = document.documentElement.lang;
+      const newLang = currentLang === 'fa' ? 'en' : 'fa';
+      document.documentElement.lang = newLang;
+
+      // Update menu items
+      const menuItems = document.querySelectorAll('.nav-bar a');
+      menuItems.forEach(item => {
+        if (newLang === 'en') {
+          if (item.textContent.includes('خانه')) item.textContent = '🏠 Home';
+          if (item.textContent.includes('ثبت آگهی')) item.textContent = '📝 Post Ad';
+          if (item.textContent.includes('ورود / ثبت‌نام')) item.textContent = '🔐 Login / Register';
+          if (item.textContent.includes('درباره ما')) item.textContent = 'ℹ️ About Us';
+          if (item.textContent.includes('تماس با ما')) item.textContent = '📞 Contact Us';
+          if (item.textContent.includes('قوانین و حریم خصوصی')) item.textContent = '📜 Privacy Policy';
+          if (item.textContent.includes('ارسال نظرات')) item.textContent = '💬 Send Feedback';
+          if (item.textContent.includes('محصولات')) item.textContent = '🛍️ Products';
+          if (item.textContent.includes('خدمات')) item.textContent = '🛠️ Services';
+        } else { // Switch back to Persian
+          if (item.textContent.includes('Home')) item.textContent = '🏠 خانه';
+          if (item.textContent.includes('Post Ad')) item.textContent = '📝 ثبت آگهی';
+          if (item.textContent.includes('Login / Register')) item.textContent = '🔐 ورود / ثبت‌نام';
+          if (item.textContent.includes('About Us')) item.textContent = 'ℹ️ درباره ما';
+          if (item.textContent.includes('Contact Us')) item.textContent = '📞 تماس با ما';
+          if (item.textContent.includes('Privacy Policy')) item.textContent = '📜 قوانین و حریم خصوصی';
+          if (item.textContent.includes('Send Feedback')) item.textContent = '💬 ارسال نظرات';
+          if (item.textContent.includes('Products')) item.textContent = '🛍️ محصولات';
+          if (item.textContent.includes('Services')) item.textContent = '🛠️ خدمات';
+        }
+      });
+
+      // Update section titles and content
+      const sections = document.querySelectorAll('.section-box, .about-section');
+      sections.forEach(section => {
+        const h2 = section.querySelector('h2');
+        if (h2) {
+          if (newLang === 'en') {
+            if (h2.textContent.includes('منوی اصلی')) h2.textContent = 'Main Menu';
+            if (h2.textContent.includes('آخرین آگهی‌ها')) h2.textContent = 'Latest Listings';
+            if (h2.textContent.includes('ماموریت ما')) h2.textContent = 'Our Mission';
+            if (h2.textContent.includes('چرا بازار افغانستان')) h2.textContent = 'Why Afghanistan Bazaar';
+            if (h2.textContent.includes('تیم ما')) h2.textContent = 'Our Team';
+            if (h2.textContent.includes('چشم‌انداز')) h2.textContent = 'Our Vision';
+          } else { // Switch back to Persian
+            if (h2.textContent.includes('Main Menu')) h2.textContent = 'منوی اصلی';
+            if (h2.textContent.includes('Latest Listings')) h2.textContent = 'آخرین آگهی‌ها';
+            if (h2.textContent.includes('Our Mission')) h2.textContent = 'ماموریت ما';
+            if (h2.textContent.includes('Why Afghanistan Bazaar')) h2.textContent = 'چرا بازار افغانستان';
+            if (h2.textContent.includes('Our Team')) h2.textContent = 'تیم ما';
+            if (h2.textContent.includes('Our Vision')) h2.textContent = 'چشم‌انداز';
+          }
+        }
+
+        // Update paragraph and list content if applicable
+        const paragraphs = section.querySelectorAll('p');
+        paragraphs.forEach(p => {
+          if (newLang === 'en') {
+            if (p.textContent.includes('بازار افغانستان یک پلتفرم مدرن')) p.textContent = 'Afghanistan Bazaar is a modern and user-friendly platform for free classifieds, aiming to facilitate the buying and selling of goods and services across Afghanistan.';
+            if (p.textContent.includes('ما تیمی از افغان‌های مقیم')) p.textContent = 'We are a team of Afghans residing inside and outside the country, who have created this platform with the goal of helping the economic and commercial growth of our country.';
+            if (p.textContent.includes('ما قصد داریم بازار افغانستان را')) p.textContent = 'We aim to make Afghanistan Bazaar the largest and most reputable online trading platform in Afghanistan, recognized not only within the country but also in the region.';
+          } else { // Switch back to Persian
+            if (p.textContent.includes('Afghanistan Bazaar is a modern')) p.textContent = 'بازار افغانستان یک پلتفرم مدرن و کاربرپسند برای آگهی‌های رایگان است که هدف آن تسهیل خرید و فروش کالاها و خدمات در سراسر افغانستان می‌باشد.';
+            if (p.textContent.includes('We are a team of Afghans')) p.textContent = 'ما تیمی از افغان‌های مقیم داخل و خارج کشور هستیم که با هدف کمک به رشد اقتصادی و تجاری کشورمان این پلتفرم را ایجاد کرده‌ایم.';
+            if (p.textContent.includes('We aim to make Afghanistan Bazaar')) p.textContent = 'ما قصد داریم بازار افغانستان را به بزرگترین و معتبرترین پلتفرم تجاری آنلاین افغانستان تبدیل کنیم که نه تنها در داخل کشور بلکه در سطح منطقه نیز شناخته شود.';
+          }
+        });
+
+        const listItems = section.querySelectorAll('li');
+        listItems.forEach(li => {
+          if (newLang === 'en') {
+            if (li.textContent.includes('رایگان و آسان')) li.textContent = 'Free and easy to use';
+            if (li.textContent.includes('پشتیبانی از زبان فارسی')) li.textContent = 'Supports Persian language';
+            if (li.textContent.includes('طراحی ریسپانسیو')) li.textContent = 'Responsive design for all devices';
+            if (li.textContent.includes('امنیت و حفظ حریم خصوصی')) li.textContent = 'Security and user privacy';
+            if (li.textContent.includes('پوشش تمام شهرهای')) li.textContent = 'Coverage of all cities in Afghanistan';
+          } else { // Switch back to Persian
+            if (li.textContent.includes('Free and easy to use')) li.textContent = 'رایگان و آسان در استفاده';
+            if (li.textContent.includes('Supports Persian language')) li.textContent = 'پشتیبانی از زبان فارسی';
+            if (li.textContent.includes('Responsive design')) li.textContent = 'طراحی ریسپانسیو برای تمام دستگاه‌ها';
+            if (li.textContent.includes('Security and user privacy')) li.textContent = 'امنیت و حفظ حریم خصوصی کاربران';
+            if (li.textContent.includes('Coverage of all cities')) li.textContent = 'پوشش تمام شهرهای افغانستان';
+          }
+        });
+      });
+
+      // Update page title
+      const pageTitle = document.querySelector('title');
+      if (pageTitle) {
+        if (newLang === 'en') {
+          pageTitle.textContent = 'About Us | Afghanistan Bazaar';
+        } else {
+          pageTitle.textContent = 'درباره ما | بازار افغانستان';
+        }
+      }
+      // Adjust direction based on language
+      document.body.style.direction = newLang === 'fa' ? 'rtl' : 'ltr';
+    }
+
+    // Function to toggle theme
+    function toggleTheme() {
+      document.body.classList.toggle('dark-mode');
+      const themeIcon = document.querySelector('.top-tools button[onclick="toggleTheme()"]');
+      if (document.body.classList.contains('dark-mode')) {
+        themeIcon.innerHTML = '☀️'; // Change icon to sun for light mode
+      } else {
+        themeIcon.innerHTML = '🌙'; // Change icon to moon for dark mode
+      }
+    }
+
+    // Dummy product data for demonstration
+    const products = [
+      { id: 1, name: "لپتاپ قوی", image: "https://via.placeholder.com/100/0000FF/FFFFFF?text=Laptop", url: "product1.html" },
+      { id: 2, name: "موبایل جدید", image: "https://via.placeholder.com/100/FF0000/FFFFFF?text=Mobile", url: "product2.html" },
+      { id: 3, name: "کتاب‌های نایاب", image: "https://via.placeholder.com/100/00FF00/FFFFFF?text=Book", url: "product3.html" },
+      { id: 4, name: "ماشین لباسشویی", image: "https://via.placeholder.com/100/FFFF00/000000?text=Washer", url: "product4.html" },
+      { id: 5, name: "دوچرخه کوهستان", image: "https://via.placeholder.com/100/FFA500/FFFFFF?text=Bike", url: "product5.html" },
+      { id: 6, name: "دوربین عکاسی", image: "https://via.placeholder.com/100/800080/FFFFFF?text=Camera", url: "product6.html" },
+      { id: 7, name: "مبلمان راحتی", image: "https://via.placeholder.com/100/FFC0CB/000000?text=Sofa", url: "product7.html" },
+      { id: 8, name: "لوازم آشپزخانه", image: "https://via.placeholder.com/100/A52A2A/FFFFFF?text=Kitchen", url: "product8.html" },
+      { id: 9, name: "ابزارآلات", image: "https://via.placeholder.com/100/808080/FFFFFF?text=Tools", url: "product9.html" },
+      { id: 10, name: "آلات موسیقی", image: "https://via.placeholder.com/100/00FFFF/000000?text=Music", url: "product10.html" }
+    ];
+
+    // Function to display random products
+    function displayRandomProducts() {
+      const randomProductsContainer = document.getElementById('randomProducts');
+      if (!randomProductsContainer) return;
+
+      // Shuffle products array
+      const shuffledProducts = products.sort(() => 0.5 - Math.random());
+
+      // Display a few random products (e.g., 5)
+      const displayCount = Math.min(shuffledProducts.length, 5);
+      let productsHTML = '';
+      for (let i = 0; i < displayCount; i++) {
+        const product = shuffledProducts[i];
+        productsHTML += `
+          <a href="${product.url}" class="product-item">
+            <img src="${product.image}" alt="${product.name}">
+            <p>${product.name}</p>
+          </a>
+        `;
+      }
+      randomProductsContainer.innerHTML = productsHTML;
+    }
+
+    // Call the function when the page loads
+    window.onload = displayRandomProducts;
+  </script>
+
+</body>
+</html>

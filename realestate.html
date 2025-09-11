@@ -1,0 +1,320 @@
+
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <title>املاک | بازار افغانستان</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="script.js" defer></script>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Tahoma', sans-serif;
+      direction: rtl;
+      color: #f0f0f0;
+      padding: 20px;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+    }
+
+    .section-box {
+      background-color: rgba(255, 255, 255, 0.1);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      padding: 20px;
+      margin-bottom: 30px;
+      backdrop-filter: blur(8px);
+    }
+
+    .section-box h2 {
+      margin-top: 0;
+      color: #ffffff;
+      font-size: 22px;
+      border-bottom: 1px solid rgba(255,255,255,0.3);
+      padding-bottom: 10px;
+    }
+
+    .nav-bar {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+      margin-top: 10px;
+    }
+    
+    @media (max-width: 768px) {
+      .nav-bar {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 3px;
+      }
+      
+      .nav-bar a {
+        padding: 6px 4px;
+        font-size: 10px;
+        text-align: center;
+      }
+    }
+
+    .nav-bar a {
+      text-decoration: none;
+      font-weight: bold;
+      color: #ffffff;
+      padding: 8px 5px;
+      border-radius: 6px;
+      background-color: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.3);
+      box-shadow: 2px 2px 6px rgba(0,0,0,0.2);
+      transition: all 0.3s ease;
+      font-size: 11px;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-bar a:hover {
+      background-color: #ffffff;
+      color: #6a11cb;
+    }
+
+    .top-tools {
+      position: fixed;
+      top: 15px;
+      right: 15px;
+      display: flex;
+      gap: 10px;
+      z-index: 999;
+    }
+
+    .top-tools button {
+      padding: 8px 14px;
+      border: none;
+      border-radius: 20px;
+      background-color: rgba(255,255,255,0.2);
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .product-card {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 12px;
+      padding: 20px;
+      backdrop-filter: blur(8px);
+      transition: transform 0.3s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      background: rgba(255,255,255,0.15);
+    }
+
+    .product-image {
+      width: 100%;
+      height: 200px;
+      background: linear-gradient(45deg, #f093fb 0%, #f5576c 100%);
+      border-radius: 8px;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+      color: white;
+    }
+
+    .product-title {
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 10px;
+      color: #ffffff;
+    }
+
+    .product-price {
+      color: #4CAF50;
+      font-weight: bold;
+      font-size: 16px;
+      margin-bottom: 8px;
+    }
+
+    .product-location {
+      color: #ff9800;
+      margin-bottom: 10px;
+    }
+
+    .product-desc {
+      font-size: 14px;
+      line-height: 1.5;
+      color: rgba(255,255,255,0.8);
+    }
+
+    .city-filter {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .city-btn {
+      padding: 10px 15px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 20px;
+      color: white;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .city-btn:hover,
+    .city-btn.active {
+      background: #4CAF50;
+      border-color: #4CAF50;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-tools">
+    <button onclick="toggleLanguage()">🌐 زبان</button>
+    <button onclick="toggleTheme()">🌙 حالت</button>
+  </div>
+
+  <!-- منوی اصلی -->
+  <div class="section-box">
+    <h2>منوی اصلی</h2>
+    <div class="nav-bar">
+      <a href="index.html">🏠 خانه</a>
+      <a href="post.html">📝 ثبت آگهی</a>
+      <a href="login.html">🔐 ورود / ثبت‌نام</a>
+      <a href="about.html">ℹ️ درباره ما</a>
+      <a href="contact.html">📞 تماس با ما</a>
+      <a href="privacy.html">📜 قوانین و حریم خصوصی</a>
+      <a href="feedback.html">💬 ارسال نظرات</a>
+      <a href="products.html">🛍️ محصولات</a>
+    </div>
+  </div>
+
+  <div class="section-box">
+    <h2>🏠 املاک</h2>
+    <p>بهترین خانه‌ها، آپارتمان‌ها و املاک تجاری در افغانستان</p>
+    
+    <div class="city-filter">
+      <div class="city-btn active" onclick="filterByCity('all')">همه شهرها</div>
+      <div class="city-btn" onclick="filterByCity('kabul')">کابل</div>
+      <div class="city-btn" onclick="filterByCity('herat')">هرات</div>
+      <div class="city-btn" onclick="filterByCity('mazar')">مزار شریف</div>
+      <div class="city-btn" onclick="filterByCity('kandahar')">قندهار</div>
+      <div class="city-btn" onclick="filterByCity('jalalabad')">جلال‌آباد</div>
+    </div>
+
+    <div class="products-grid">
+      <div class="product-card" data-city="kabul">
+        <div class="product-image">🏠</div>
+        <div class="product-title">خانه ویلایی</div>
+        <div class="product-price">قیمت: ۲۵۰,۰۰۰ افغانی</div>
+        <div class="product-location">📍 کابل</div>
+        <div class="product-desc">ویلا ۴ خواب با حیاط بزرگ، آشپزخانه مدرن و پارکینگ دوبل</div>
+      </div>
+
+      <div class="product-card" data-city="herat">
+        <div class="product-image">🏢</div>
+        <div class="product-title">آپارتمان مدرن</div>
+        <div class="product-price">قیمت: ۱۸۰,۰۰۰ افغانی</div>
+        <div class="product-location">📍 هرات</div>
+        <div class="product-desc">آپارتمان ۳ خواب طبقه ۵ با آسانسور و نمای شیک</div>
+      </div>
+
+      <div class="product-card" data-city="mazar">
+        <div class="product-image">🏬</div>
+        <div class="product-title">مغازه تجاری</div>
+        <div class="product-price">قیمت: ۳۰۰,۰۰۰ افغانی</div>
+        <div class="product-location">📍 مزار شریف</div>
+        <div class="product-desc">مغازه در مرکز شهر با موقعیت عالی برای تجارت</div>
+      </div>
+
+      <div class="product-card" data-city="kandahar">
+        <div class="product-image">🏡</div>
+        <div class="product-title">خانه سنتی</div>
+        <div class="product-price">قیمت: ۱۵۰,۰۰۰ افغانی</div>
+        <div class="product-location">📍 قندهار</div>
+        <div class="product-desc">خانه با معماری محلی و حیاط سرسبز</div>
+      </div>
+
+      <div class="product-card" data-city="jalalabad">
+        <div class="product-image">🏬</div>
+        <div class="product-title">انبار بزرگ</div>
+        <div class="product-price">قیمت: ۲۰۰,۰۰۰ افغانی</div>
+        <div class="product-location">📍 جلال‌آباد</div>
+        <div class="product-desc">انبار ۵۰۰ متری مناسب برای نگهداری کالا</div>
+      </div>
+
+      <div class="product-card" data-city="kabul">
+        <div class="product-image">🏠</div>
+        <div class="product-title">خانه کوچک</div>
+        <div class="product-price">قیمت: ۱۲۰,۰۰۰ افغانی</div>
+        <div class="product-location">📍 کابل</div>
+        <div class="product-desc">خانه ۲ خواب مناسب زوج جوان، نزدیک مرکز شهر</div>
+      </div>
+
+      <div class="product-card" data-city="herat">
+        <div class="product-image">🏢</div>
+        <div class="product-title">ساختمان اداری</div>
+        <div class="product-price">قیمت: ۴۵۰,۰۰۰ افغانی</div>
+        <div class="product-location">📍 هرات</div>
+        <div class="product-desc">ساختمان ۳ طبقه برای دفتر کار با امکانات کامل</div>
+      </div>
+
+      <div class="product-card" data-city="mazar">
+        <div class="product-image">🏡</div>
+        <div class="product-title">خانه باغی</div>
+        <div class="product-price">قیمت: ۲۸۰,۰۰۰ افغانی</div>
+        <div class="product-location">📍 مزار شریف</div>
+        <div class="product-desc">خانه با باغ میوه و محیط آرام</div>
+      </div>
+
+      <div class="product-card" data-city="kandahar">
+        <div class="product-image">🏬</div>
+        <div class="product-title">مجتمع تجاری</div>
+        <div class="product-price">قیمت: ۶۰۰,۰۰۰ افغانی</div>
+        <div class="product-location">📍 قندهار</div>
+        <div class="product-desc">مجتمع ۱۰ واحد تجاری با درآمد ثابت</div>
+      </div>
+
+      <div class="product-card" data-city="jalalabad">
+        <div class="product-image">🏠</div>
+        <div class="product-title">خانه دوبلکس</div>
+        <div class="product-price">قیمت: ۳۲۰,۰۰۰ افغانی</div>
+        <div class="product-location">📍 جلال‌آباد</div>
+        <div class="product-desc">دوبلکس مدرن با امکانات و نمای زیبا</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function filterByCity(city) {
+      const products = document.querySelectorAll('.product-card');
+      const buttons = document.querySelectorAll('.city-btn');
+      
+      buttons.forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+      
+      products.forEach(product => {
+        if (city === 'all' || product.dataset.city === city) {
+          product.style.display = 'block';
+        } else {
+          product.style.display = 'none';
+        }
+      });
+    }
+  </script>
+
+</body>
+</html>

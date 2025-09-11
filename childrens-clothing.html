@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لباس کودکان - بازار افغانستان</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .product-card {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 12px;
+      padding: 20px;
+      backdrop-filter: blur(8px);
+      transition: transform 0.3s ease;
+      margin-bottom: 20px;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      background: rgba(255,255,255,0.15);
+    }
+
+    .buy-button {
+      background: linear-gradient(145deg, #FF9800, #F57C00);
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      margin-top: 10px;
+      transition: all 0.3s ease;
+    }
+
+    .buy-button:hover {
+      background: linear-gradient(145deg, #F57C00, #FF9800);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(255, 152, 0, 0.4);
+    }
+
+    /* Fluid shapes styling */
+    .circle-item {
+      background: linear-gradient(135deg, 
+        rgba(255, 193, 7, 0.9) 0%,
+        rgba(255, 152, 0, 0.8) 25%,
+        rgba(255, 87, 34, 0.7) 50%,
+        rgba(76, 175, 80, 0.8) 75%,
+        rgba(139, 195, 74, 0.9) 100%);
+      border-radius: 30% 70% 70% 30%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* دکمه بازگشت */
+    .back-button {
+      position: fixed;
+      top: 80px;
+      left: 15px;
+      padding: 10px 15px;
+      background: linear-gradient(145deg, rgba(255,255,255,0.2), rgba(255,255,255,0.1));
+      border: 2px solid rgba(255,255,255,0.3);
+      border-radius: 25px;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      transition: all 0.3s ease;
+      backdrop-filter: blur(8px);
+      z-index: 998;
+      font-size: 14px;
+    }
+
+    .back-button:hover {
+      background: linear-gradient(145deg, rgba(255,255,255,0.3), rgba(255,255,255,0.2));
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.4);
+    }
+  </style>
+</head>
+<body>
+
+  <button onclick="window.location.href='index.html'" class="back-button">⬅️ بازگشت</button>
+
+  <div class="top-tools">
+    <button onclick="toggleLanguage()">🌐 زبان</button>
+    <button onclick="toggleTheme()">🌙 حالت</button>
+  </div>
+
+  <div class="section-box">
+    <h2>👶 لباس کودکان</h2>
+    <p>جدیدترین مدل‌های لباس کودکان با کیفیت عالی</p>
+    
+    <div class="products-grid">
+      <div class="product-card" data-city="kabul">
+        <div class="product-image">👶</div>
+        <div class="product-title">لباس نوزادی</div>
+        <div class="product-price">قیمت: ۲,۵۰۰ افغانی</div>
+        <div class="product-location">📍 کابل</div>
+        <div class="product-desc">لباس نرم و راحت برای نوزادان</div>
+        <button class="buy-button" onclick="buyProduct('لباس نوزادی', '۲,۵۰۰ افغانی', 'کابل')">💬 تماس با فروشنده</button>
+      </div>
+
+      <div class="product-card" data-city="herat">
+        <div class="product-image">👕</div>
+        <div class="product-title">تی‌شرت بچگانه</div>
+        <div class="product-price">قیمت: ۱,۲۰۰ افغانی</div>
+        <div class="product-location">📍 هرات</div>
+        <div class="product-desc">تی‌شرت نخی با طرح‌های کارتونی</div>
+        <button class="buy-button" onclick="buyProduct('تی‌شرت بچگانه', '۱,۲۰۰ افغانی', 'هرات')">💬 تماس با فروشنده</button>
+      </div>
+
+      <div class="product-card" data-city="mazar">
+        <div class="product-image">👖</div>
+        <div class="product-title">شلوار بچگانه</div>
+        <div class="product-price">قیمت: ۱,۸۰۰ افغانی</div>
+        <div class="product-location">📍 مزار شریف</div>
+        <div class="product-desc">شلوار راحت و قابل شستشو</div>
+        <button class="buy-button" onclick="buyProduct('شلوار بچگانه', '۱,۸۰۰ افغانی', 'مزار شریف')">💬 تماس با فروشنده</button>
+      </div>
+
+      <div class="product-card" data-city="kandahar">
+        <div class="product-image">👟</div>
+        <div class="product-title">کفش ورزشی بچگانه</div>
+        <div class="product-price">قیمت: ۳,۰۰۰ افغانی</div>
+        <div class="product-location">📍 قندهار</div>
+        <div class="product-desc">کفش ورزشی راحت برای کودکان</div>
+        <button class="buy-button" onclick="buyProduct('کفش ورزشی بچگانه', '۳,۰۰۰ افغانی', 'قندهار')">💬 تماس با فروشنده</button>
+      </div>
+
+      <div class="product-card" data-city="nangarhar">
+        <div class="product-image">🧥</div>
+        <div class="product-title">کاپشن بچگانه</div>
+        <div class="product-price">قیمت: ۴,۵۰۰ افغانی</div>
+        <div class="product-location">📍 ننگرهار</div>
+        <div class="product-desc">کاپشن گرم و سبک برای زمستان</div>
+        <button class="buy-button" onclick="buyProduct('کاپشن بچگانه', '۴,۵۰۰ افغانی', 'ننگرهار')">💬 تماس با فروشنده</button>
+      </div>
+
+      <div class="product-card" data-city="ghazni">
+        <div class="product-image">🎒</div>
+        <div class="product-title">کوله پشتی مدرسه</div>
+        <div class="product-price">قیمت: ۲,۰۰۰ افغانی</div>
+        <div class="product-location">📍 غزنی</div>
+        <div class="product-desc">کوله پشتی مقاوم برای مدرسه</div>
+        <button class="buy-button" onclick="buyProduct('کوله پشتی مدرسه', '۲,۰۰۰ افغانی', 'غزنی')">💬 تماس با فروشنده</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

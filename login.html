@@ -1,0 +1,422 @@
+
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <title>ورود | بازار افغانستان</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Tahoma', sans-serif;
+      direction: rtl;
+      color: #f0f0f0;
+      padding: 20px;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+    }
+
+    .top-tools {
+      position: fixed;
+      top: 15px;
+      left: 15px;
+      display: flex;
+      gap: 8px;
+      z-index: 999;
+    }
+
+    .top-tools button {
+      padding: 8px 14px;
+      border: none;
+      border-radius: 20px;
+      background-color: rgba(255,255,255,0.2);
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      transition: all 0.3s ease;
+    }
+
+    .top-tools button:hover {
+      background-color: rgba(255,255,255,0.4);
+    }
+
+    .section-box {
+      background-color: rgba(255, 255, 255, 0.1);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      padding: 20px;
+      margin-bottom: 30px;
+      backdrop-filter: blur(8px);
+    }
+
+    .section-box h2 {
+      margin-top: 0;
+      color: #ffffff;
+      font-size: 22px;
+      border-bottom: 1px solid rgba(255,255,255,0.3);
+      padding-bottom: 10px;
+    }
+
+    .nav-bar {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 768px) {
+      .nav-bar {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 3px;
+      }
+      
+      .nav-bar a {
+        padding: 6px 4px;
+        font-size: 10px;
+        text-align: center;
+      }
+    }
+
+    .nav-bar a {
+      text-decoration: none;
+      font-weight: bold;
+      color: #ffffff;
+      padding: 8px 5px;
+      border-radius: 6px;
+      background-color: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.3);
+      box-shadow: 2px 2px 6px rgba(0,0,0,0.2);
+      transition: all 0.3s ease;
+      font-size: 11px;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-bar a:hover {
+      background-color: #ffffff;
+      color: #6a11cb;
+      border-color: #ffffff;
+    }
+
+    h1 {
+      text-align: center;
+      color: #ffffff;
+      font-size: 28px;
+      margin: 40px 0;
+    }
+
+    .auth-container {
+      max-width: 500px;
+      margin: 0 auto;
+      background-color: rgba(255, 255, 255, 0.1);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      padding: 30px;
+      backdrop-filter: blur(8px);
+    }
+
+    .auth-form {
+      display: block;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+      color: #ffffff;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-radius: 8px;
+      font-size: 16px;
+      background-color: rgba(255,255,255,0.1);
+      color: #fff;
+      transition: border-color 0.3s;
+      box-sizing: border-box;
+    }
+
+    .form-group input::placeholder {
+      color: rgba(255,255,255,0.7);
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: #ffffff;
+    }
+
+    .submit-btn {
+      background-color: #ffffff;
+      color: #6a11cb;
+      padding: 12px 30px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.3s;
+      width: 100%;
+      margin-bottom: 10px;
+    }
+
+    .submit-btn:hover {
+      background-color: #f0f0f0;
+    }
+
+    .submit-btn:disabled {
+      background-color: #ccc;
+      cursor: not-allowed;
+    }
+
+    .verification-container {
+      display: none;
+      background-color: rgba(76, 175, 80, 0.1);
+      border: 1px solid rgba(76, 175, 80, 0.3);
+      border-radius: 8px;
+      padding: 20px;
+      margin-top: 20px;
+    }
+
+    .verification-code {
+      text-align: center;
+      font-size: 24px;
+      font-weight: bold;
+      color: #4CAF50;
+      margin: 15px 0;
+      padding: 10px;
+      background-color: rgba(255,255,255,0.1);
+      border-radius: 8px;
+    }
+
+    .resend-btn {
+      background-color: transparent;
+      color: #4CAF50;
+      border: 1px solid #4CAF50;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      margin-top: 10px;
+    }
+
+    .resend-btn:hover {
+      background-color: #4CAF50;
+      color: white;
+    }
+
+    .step-indicator {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #ccc;
+      font-size: 14px;
+    }
+
+    .step-active {
+      color: #4CAF50;
+      font-weight: bold;
+    }
+
+    body.dark-mode {
+      background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%, #3a3a3a 100%);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-tools">
+    <button onclick="history.back()">⬅️ بازگشت</button>
+    <button onclick="toggleLanguage()">🌐 زبان</button>
+    <button onclick="toggleTheme()">🌙 حالت</button>
+  </div>
+
+  <!-- منوی اصلی -->
+  <div class="section-box">
+    <h2>منوی اصلی</h2>
+    <div class="nav-bar">
+      <a href="index.html">🏠 خانه</a>
+      <a href="post.html">📝 ثبت آگهی</a>
+      <a href="login.html">🔐 ورود</a>
+      <a href="about.html">ℹ️ درباره ما</a>
+      <a href="contact.html">📞 تماس با ما</a>
+      <a href="privacy.html">📜 قوانین و حریم خصوصی</a>
+      <a href="feedback.html">💬 ارسال نظرات</a>
+      <a href="products.html">🛍️ محصولات</a>
+    </div>
+  </div>
+
+  <h1>ورود به بازار افغانستان</h1>
+  
+  <div class="auth-container">
+    <div class="step-indicator">
+      <span id="step1" class="step-active">مرحله ۱: ورود اطلاعات</span>
+      <span> | </span>
+      <span id="step2">مرحله ۲: تایید کد</span>
+    </div>
+
+    <!-- Login Form -->
+    <div id="login-form" class="auth-form">
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="fullName">نام کامل:</label>
+          <input type="text" id="fullName" name="fullName" required placeholder="نام و نام خانوادگی خود را وارد کنید">
+        </div>
+        
+        <div class="form-group">
+          <label for="phoneNumber">شماره تماس:</label>
+          <input type="tel" id="phoneNumber" name="phoneNumber" required placeholder="مثال: +93701234567">
+        </div>
+        
+        <button type="submit" class="submit-btn" id="sendCodeBtn">📱 ارسال کد تایید</button>
+      </form>
+    </div>
+
+    <!-- Verification Form -->
+    <div id="verification-container" class="verification-container">
+      <h3 style="color: #4CAF50; text-align: center; margin-top: 0;">کد تایید ارسال شد</h3>
+      <p style="text-align: center; color: #ccc;">کد ۴ رقمی به شماره <span id="sentToNumber" style="color: #4CAF50;"></span> ارسال شد</p>
+      
+      <div class="form-group">
+        <label for="verificationCode">کد تایید:</label>
+        <input type="text" id="verificationCode" maxlength="4" placeholder="کد ۴ رقمی را وارد کنید" style="text-align: center; font-size: 18px;">
+      </div>
+      
+      <button class="submit-btn" id="verifyCodeBtn">✅ تایید کد</button>
+      <button class="resend-btn" id="resendCodeBtn">🔄 ارسال مجدد کد</button>
+      
+      <div id="generatedCode" class="verification-code" style="margin-top: 20px;">
+        کد تایید: <span id="codeDisplay"></span>
+      </div>
+      <p style="text-align: center; font-size: 12px; color: #ccc;">* این کد فقط برای نمایش است. در حالت واقعی از طریق SMS ارسال می‌شود</p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    let currentStep = 1;
+    let generatedCode = '';
+    let userPhone = '';
+    let userName = '';
+
+    // Generate random 4-digit code
+    function generateVerificationCode() {
+      return Math.floor(1000 + Math.random() * 9000).toString();
+    }
+
+    // Handle login form submission
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      userName = document.getElementById('fullName').value.trim();
+      userPhone = document.getElementById('phoneNumber').value.trim();
+      
+      if (!userName || !userPhone) {
+        alert('لطفاً تمام فیلدها را پر کنید');
+        return;
+      }
+
+      // Validate phone number format
+      const phoneRegex = /^(\+93|0093|0)?[7][0-9]{8}$/;
+      if (!phoneRegex.test(userPhone)) {
+        alert('لطفاً شماره تماس معتبر افغانستان وارد کنید (مثال: +93701234567)');
+        return;
+      }
+
+      // Simulate sending SMS
+      generatedCode = generateVerificationCode();
+      document.getElementById('codeDisplay').textContent = generatedCode;
+      document.getElementById('sentToNumber').textContent = userPhone;
+      
+      // Move to step 2
+      currentStep = 2;
+      document.getElementById('step1').classList.remove('step-active');
+      document.getElementById('step2').classList.add('step-active');
+      document.getElementById('login-form').style.display = 'none';
+      document.getElementById('verification-container').style.display = 'block';
+      
+      showSuccessMessage('کد تایید ارسال شد');
+    });
+
+    // Handle verification
+    document.getElementById('verifyCodeBtn').addEventListener('click', function() {
+      const enteredCode = document.getElementById('verificationCode').value.trim();
+      
+      if (!enteredCode) {
+        alert('لطفاً کد تایید را وارد کنید');
+        return;
+      }
+
+      if (enteredCode === generatedCode) {
+        // Success - save user data and redirect
+        const userData = {
+          name: userName,
+          phone: userPhone,
+          loginTime: new Date().toISOString()
+        };
+        
+        localStorage.setItem('user_data', JSON.stringify(userData));
+        localStorage.setItem('auth_token', 'temp_token_' + Date.now());
+        
+        showSuccessMessage('ورود با موفقیت انجام شد!');
+        
+        setTimeout(() => {
+          window.location.href = 'index.html';
+        }, 1500);
+      } else {
+        alert('کد تایید اشتباه است. لطفاً مجدداً تلاش کنید');
+        document.getElementById('verificationCode').value = '';
+      }
+    });
+
+    // Handle resend code
+    document.getElementById('resendCodeBtn').addEventListener('click', function() {
+      generatedCode = generateVerificationCode();
+      document.getElementById('codeDisplay').textContent = generatedCode;
+      document.getElementById('verificationCode').value = '';
+      showSuccessMessage('کد جدید ارسال شد');
+    });
+
+    // Auto-submit when 4 digits are entered
+    document.getElementById('verificationCode').addEventListener('input', function(e) {
+      if (e.target.value.length === 4) {
+        setTimeout(() => {
+          document.getElementById('verifyCodeBtn').click();
+        }, 500);
+      }
+    });
+
+    function showSuccessMessage(message) {
+      const successDiv = document.createElement('div');
+      successDiv.style.cssText = `
+        position: fixed;
+        top: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #4CAF50;
+        color: white;
+        padding: 10px 20px;
+        border-radius: 8px;
+        z-index: 1000;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      `;
+      successDiv.textContent = message;
+      document.body.appendChild(successDiv);
+
+      setTimeout(() => {
+        successDiv.remove();
+      }, 3000);
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,197 @@
+
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <title>Test Page - بازار افغانستان</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="api.js"></script>
+  <script src="script.js" defer></script>
+  <style>
+    body {
+      margin: 20px;
+      font-family: 'Tahoma', sans-serif;
+      direction: rtl;
+      background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+      color: white;
+      min-height: 100vh;
+    }
+    .test-section {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 12px;
+      padding: 20px;
+      margin: 20px 0;
+    }
+    button {
+      background: #4CAF50;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin: 5px;
+    }
+    button:hover {
+      background: #45a049;
+    }
+    .result {
+      background: rgba(0,0,0,0.3);
+      border-radius: 8px;
+      padding: 15px;
+      margin-top: 10px;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+  <h1>بازار افغانستان - صفحه تست</h1>
+  
+  <div class="test-section">
+    <h2>تست API</h2>
+    <button onclick="testAPI()">تست API</button>
+    <button onclick="testCategories()">تست دسته‌بندی‌ها</button>
+    <button onclick="testCities()">تست شهرها</button>
+    <button onclick="testLanguage()">تغییر زبان</button>
+    <button onclick="testTheme()">تغییر تم</button>
+    <div id="testResult" class="result"></div>
+  </div>
+
+  <div class="test-section">
+    <h2>تست جستجو</h2>
+    <input type="text" id="searchTest" placeholder="کلمه جستجو" style="padding: 10px; margin: 5px; width: 200px;">
+    <button onclick="testSearch()">جستجو</button>
+    <div id="searchResult" class="result"></div>
+  </div>
+
+  <div class="test-section">
+    <h2>تست آگهی‌ها</h2>
+    <button onclick="testLoadAds()">بارگیری آگهی‌ها</button>
+    <button onclick="testLatestAd()">آخرین آگهی</button>
+    <div id="adsResult" class="result"></div>
+  </div>
+
+  <script>
+    function log(message) {
+      console.log(message);
+      const resultDiv = document.getElementById('testResult');
+      if (resultDiv) {
+        resultDiv.textContent += new Date().toLocaleTimeString() + ': ' + message + '\n';
+      }
+    }
+
+    async function testAPI() {
+      log('شروع تست API...');
+      try {
+        if (marketplaceAPI) {
+          log('✓ MarketplaceAPI در دسترس است');
+          const categories = await marketplaceAPI.getCategories();
+          log('✓ دسته‌بندی‌ها: ' + categories.length + ' مورد');
+        } else {
+          log('⚠ MarketplaceAPI در دسترس نیست - استفاده از داده‌های نمونه');
+        }
+      } catch (error) {
+        log('✗ خطا در تست API: ' + error.message);
+      }
+    }
+
+    async function testCategories() {
+      log('تست دسته‌بندی‌ها...');
+      try {
+        updateCategoryDropdown();
+        log('✓ دسته‌بندی‌ها به‌روزرسانی شد');
+      } catch (error) {
+        log('✗ خطا در به‌روزرسانی دسته‌بندی‌ها: ' + error.message);
+      }
+    }
+
+    async function testCities() {
+      log('تست شهرها...');
+      try {
+        updateCityDropdown();
+        log('✓ شهرها به‌روزرسانی شد');
+      } catch (error) {
+        log('✗ خطا در به‌روزرسانی شهرها: ' + error.message);
+      }
+    }
+
+    function testLanguage() {
+      try {
+        const oldLang = currentLang;
+        toggleLanguage();
+        log('✓ زبان از ' + oldLang + ' به ' + currentLang + ' تغییر کرد');
+      } catch (error) {
+        log('✗ خطا در تغییر زبان: ' + error.message);
+      }
+    }
+
+    function testTheme() {
+      try {
+        const oldTheme = currentTheme;
+        toggleTheme();
+        log('✓ تم از ' + oldTheme + ' به ' + currentTheme + ' تغییر کرد');
+      } catch (error) {
+        log('✗ خطا در تغییر تم: ' + error.message);
+      }
+    }
+
+    async function testSearch() {
+      const searchTerm = document.getElementById('searchTest').value;
+      const resultDiv = document.getElementById('searchResult');
+      
+      try {
+        resultDiv.textContent = 'در حال جستجو برای: ' + searchTerm + '...';
+        
+        const results = await getSampleResults(searchTerm, '', '');
+        resultDiv.textContent = 'نتایج جستجو: ' + results.length + ' مورد\n';
+        results.forEach((item, index) => {
+          resultDiv.textContent += `${index + 1}. ${item.title} - ${item.price}\n`;
+        });
+      } catch (error) {
+        resultDiv.textContent = 'خطا در جستجو: ' + error.message;
+      }
+    }
+
+    async function testLoadAds() {
+      const resultDiv = document.getElementById('adsResult');
+      
+      try {
+        resultDiv.textContent = 'در حال بارگیری آگهی‌ها...';
+        
+        let ads = [];
+        if (marketplaceAPI) {
+          ads = await marketplaceAPI.getAdvertisements();
+        } else {
+          ads = Object.values(sampleProducts).flat();
+        }
+        
+        resultDiv.textContent = 'تعداد آگهی‌ها: ' + ads.length + '\n';
+        ads.slice(0, 5).forEach((ad, index) => {
+          resultDiv.textContent += `${index + 1}. ${ad.title} - ${ad.price || ad.price}\n`;
+        });
+      } catch (error) {
+        resultDiv.textContent = 'خطا در بارگیری آگهی‌ها: ' + error.message;
+      }
+    }
+
+    function testLatestAd() {
+      const resultDiv = document.getElementById('adsResult');
+      
+      try {
+        loadLatestAd();
+        resultDiv.textContent = '✓ آخرین آگهی بارگیری شد';
+      } catch (error) {
+        resultDiv.textContent = 'خطا در بارگیری آخرین آگهی: ' + error.message;
+      }
+    }
+
+    // Run initial tests when page loads
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        log('=== شروع تست‌های خودکار ===');
+        testAPI();
+      }, 2000);
+    });
+  </script>
+</body>
+</html>

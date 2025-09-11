@@ -1,0 +1,46 @@
+{
+  "name": "afghanistan-marketplace",
+  "version": "1.0.0",
+  "description": "A comprehensive marketplace website for Afghanistan with mobile app support",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "node test.js",
+    "build": "echo 'Build completed'",
+    "deploy": "gh-pages -d .",
+    "android": "cd android && ./gradlew assembleDebug",
+    "web": "python -m http.server 5000"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "bcryptjs": "^2.4.3",
+    "jsonwebtoken": "^9.0.0",
+    "pg": "^8.8.0",
+    "dotenv": "^16.0.3"
+  },
+  "devDependencies": {
+    "gh-pages": "^6.1.1"
+  },
+  "keywords": [
+    "marketplace",
+    "afghanistan",
+    "ecommerce",
+    "pwa",
+    "mobile-app",
+    "multilingual",
+    "persian",
+    "dari"
+  ],
+  "author": "Afghanistan Marketplace Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/afghanistan-marketplace.git"
+  },
+  "homepage": "https://afghanistan-marketplace.github.io",
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}

@@ -1,0 +1,250 @@
+
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <title>بازار افغانستان | خدمات</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="api.js"></script>
+  <script src="script.js" defer></script>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Tahoma', sans-serif;
+      direction: rtl;
+      color: #f0f0f0;
+      padding: 20px;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+    }
+
+    .section-box {
+      background-color: rgba(255, 255, 255, 0.1);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      padding: 20px;
+      margin-bottom: 30px;
+      backdrop-filter: blur(8px);
+    }
+
+    .section-box h2 {
+      margin-top: 0;
+      color: #ffffff;
+      font-size: 22px;
+      border-bottom: 1px solid rgba(255,255,255,0.3);
+      padding-bottom: 10px;
+    }
+
+    .nav-bar {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+      margin-top: 10px;
+    }
+    
+    @media (max-width: 768px) {
+      .nav-bar {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 3px;
+      }
+      
+      .nav-bar a {
+        padding: 6px 4px;
+        font-size: 10px;
+        text-align: center;
+      }
+    }
+
+    .nav-bar a {
+      text-decoration: none;
+      font-weight: bold;
+      color: #ffffff;
+      padding: 8px 5px;
+      border-radius: 6px;
+      background-color: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.3);
+      box-shadow: 2px 2px 6px rgba(0,0,0,0.2);
+      transition: all 0.3s ease;
+      font-size: 11px;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-bar a:hover {
+      background-color: #ffffff;
+      color: #6a11cb;
+      border-color: #ffffff;
+    }
+
+    .top-tools {
+      position: fixed;
+      top: 15px;
+      left: 15px;
+      display: flex;
+      gap: 8px;
+      z-index: 999;
+    }
+
+    .top-tools button {
+      padding: 8px 14px;
+      border: none;
+      border-radius: 20px;
+      background-color: rgba(255,255,255,0.2);
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      transition: all 0.3s ease;
+    }
+
+    .top-tools button:hover {
+      background-color: rgba(255,255,255,0.4);
+    }
+
+    body.dark-mode {
+      background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%, #3a3a3a 100%);
+    }
+
+    .content-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      text-align: center;
+      color: #ffffff;
+      font-size: 28px;
+      margin: 40px 0;
+    }
+
+    .about-section {
+      background-color: rgba(255, 255, 255, 0.1);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      padding: 25px;
+      margin-bottom: 20px;
+      backdrop-filter: blur(8px);
+    }
+
+    .about-section h2 {
+      color: #ffffff;
+      margin-top: 0;
+      border-bottom: 1px solid rgba(255,255,255,0.3);
+      padding-bottom: 10px;
+    }
+
+    .about-section p {
+      line-height: 1.8;
+      color: #f0f0f0;
+    }
+
+    .circle-list {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      padding-top: 10px;
+    }
+
+    .scroll-to-top {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background-color: rgba(255,255,255,0.2);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      font-size: 20px;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      transition: all 0.3s ease;
+    }
+
+    .scroll-to-top:hover {
+      background-color: rgba(255,255,255,0.4);
+    }
+  </style>
+</head>
+<body>
+
+  <button onclick="window.location.href='index.html'" class="back-button">⬅️ بازگشت</button>
+
+  <div class="top-tools">
+    <button onclick="toggleLanguage()">🌐 زبان</button>
+    <button onclick="toggleTheme()">🌙 حالت</button>
+  </div>
+
+  <div class="content-container">
+    <h1>خدمات</h1>
+    
+    <!-- منوی اصلی -->
+    <div class="section-box">
+      <h2>منوی اصلی</h2>
+      <div class="nav-bar">
+        <a href="index.html">🏠 خانه</a>
+        <a href="post.html">📝 ثبت آگهی</a>
+        <a href="login.html">🔐 ورود / ثبت‌نام</a>
+        <a href="about.html">ℹ️ درباره ما</a>
+        <a href="contact.html">📞 تماس با ما</a>
+        <a href="privacy.html">📜 قوانین و حریم خصوصی</a>
+        <a href="feedback.html">💬 ارسال نظرات</a>
+        <a href="products.html">🛍️ محصولات</a>
+        <a href="services.html">🛠️ خدمات</a>
+      </div>
+    </div>
+
+    <!-- محصولات تصادفی -->
+    <div class="section-box">
+      <h2>آخرین آگهی‌ها</h2>
+      <div id="randomProducts" class="circle-list">
+        <!-- محصولات تصادفی اینجا نمایش داده می‌شوند -->
+      </div>
+    </div>
+
+    <div class="about-section">
+      <h2>🛠️ خدمات مختلف</h2>
+      <p>در این بخش می‌توانید انواع خدمات مورد نیاز خود را پیدا کنید:</p>
+      
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-top: 20px;">
+        <div style="background: rgba(255,255,255,0.1); padding: 20px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.3);">
+          <h3>🔧 خدمات تعمیرات</h3>
+          <p>تعمیر خودرو، موتورسیکلت، لوازم خانگی و الکترونیکی</p>
+        </div>
+        
+        <div style="background: rgba(255,255,255,0.1); padding: 20px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.3);">
+          <h3>🏗️ خدمات ساختمانی</h3>
+          <p>نقاشی، کاشی‌کاری، لوله‌کشی، برق‌کاری</p>
+        </div>
+        
+        <div style="background: rgba(255,255,255,0.1); padding: 20px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.3);">
+          <h3>💻 خدمات فناوری</h3>
+          <p>تعمیر کامپیوتر، برنامه‌نویسی، طراحی وب‌سایت</p>
+        </div>
+        
+        <div style="background: rgba(255,255,255,0.1); padding: 20px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.3);">
+          <h3>🚛 خدمات حمل و نقل</h3>
+          <p>باربری، تاکسی، اسباب‌کشی</p>
+        </div>
+        
+        <div style="background: rgba(255,255,255,0.1); padding: 20px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.3);">
+          <h3>🎓 خدمات آموزشی</h3>
+          <p>تدریس خصوصی، کلاس‌های زبان، کورس‌های فنی</p>
+        </div>
+        
+        <div style="background: rgba(255,255,255,0.1); padding: 20px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.3);">
+          <h3>🏥 خدمات پزشکی</h3>
+          <p>مشاوره پزشکی، پرستاری، داروخانه</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button class="scroll-to-top" onclick="scrollToHome()">⬆</button>
+
+</body>
+</html>

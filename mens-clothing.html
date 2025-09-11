@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لباس مردانه - بازار افغانستان</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .product-card {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 12px;
+      padding: 20px;
+      backdrop-filter: blur(8px);
+      transition: transform 0.3s ease;
+      margin-bottom: 20px;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      background: rgba(255,255,255,0.15);
+    }
+
+    .buy-button {
+      background: linear-gradient(145deg, #4CAF50, #45a049);
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      margin-top: 10px;
+      transition: all 0.3s ease;
+    }
+
+    .buy-button:hover {
+      background: linear-gradient(145deg, #45a049, #4CAF50);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(76, 175, 80, 0.4);
+    }
+
+    /* Fluid shapes styling */
+    .circle-item {
+      background: linear-gradient(135deg, 
+        rgba(255, 107, 107, 0.9) 0%,
+        rgba(255, 142, 83, 0.8) 25%,
+        rgba(255, 193, 7, 0.7) 50%,
+        rgba(139, 195, 74, 0.8) 75%,
+        rgba(3, 169, 244, 0.9) 100%);
+      border-radius: 50% 30% 70% 40%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .circle-item::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(45deg, 
+        transparent 30%, 
+        rgba(255,255,255,0.1) 50%, 
+        transparent 70%);
+      animation: shimmer 3s infinite;
+    }
+
+    @keyframes shimmer {
+      0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+      100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+    }
+
+    /* دکمه بازگشت */
+    .back-button {
+      position: fixed;
+      top: 80px;
+      left: 15px;
+      padding: 10px 15px;
+      background: linear-gradient(145deg, rgba(255,255,255,0.2), rgba(255,255,255,0.1));
+      border: 2px solid rgba(255,255,255,0.3);
+      border-radius: 25px;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      transition: all 0.3s ease;
+      backdrop-filter: blur(8px);
+      z-index: 998;
+      font-size: 14px;
+    }
+
+    .back-button:hover {
+      background: linear-gradient(145deg, rgba(255,255,255,0.3), rgba(255,255,255,0.2));
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.4);
+    }
+  </style>
+</head>
+<body>
+
+  <button onclick="window.location.href='index.html'" class="back-button">⬅️ بازگشت</button>
+
+  <div class="top-tools">
+    <button onclick="toggleLanguage()">🌐 زبان</button>
+    <button onclick="toggleTheme()">🌙 حالت</button>
+  </div>
+
+  <div class="section-box">
+    <h2>👔 لباس مردانه</h2>
+    <p>جدیدترین مدل‌های لباس مردانه با کیفیت عالی</p>
+    
+    <div class="products-grid">
+      <div class="product-card" data-city="kabul">
+        <div class="product-image">👔</div>
+        <div class="product-title">کت و شلوار مجلسی</div>
+        <div class="product-price">قیمت: ۱۵,۰۰۰ افغانی</div>
+        <div class="product-location">📍 کابل</div>
+        <div class="product-desc">کت و شلوار مردانه شیک، مناسب مراسم رسمی</div>
+        <button class="buy-button" onclick="buyProduct('کت و شلوار مجلسی', '۱۵,۰۰۰ افغانی', 'کابل')">💬 تماس با فروشنده</button>
+      </div>
+
+      <div class="product-card" data-city="herat">
+        <div class="product-image">👕</div>
+        <div class="product-title">پیراهن مردانه</div>
+        <div class="product-price">قیمت: ۳,۵۰۰ افغانی</div>
+        <div class="product-location">📍 هرات</div>
+        <div class="product-desc">پیراهن نخی با کیفیت بالا، رنگ‌های مختلف</div>
+        <button class="buy-button" onclick="buyProduct('پیراهن مردانه', '۳,۵۰۰ افغانی', 'هرات')">💬 تماس با فروشنده</button>
+      </div>
+
+      <div class="product-card" data-city="mazar">
+        <div class="product-image">👖</div>
+        <div class="product-title">شلوار جین</div>
+        <div class="product-price">قیمت: ۴,۰۰۰ افغانی</div>
+        <div class="product-location">📍 مزار شریف</div>
+        <div class="product-desc">شلوار جین مردانه، جنس ترک، سایزهای مختلف</div>
+        <button class="buy-button" onclick="buyProduct('شلوار جین', '۴,۰۰۰ افغانی', 'مزار شریف')">💬 تماس با فروشنده</button>
+      </div>
+
+      <div class="product-card" data-city="kandahar">
+        <div class="product-image">🧥</div>
+        <div class="product-title">کاپشن زمستانی</div>
+        <div class="product-price">قیمت: ۸,۰۰۰ افغانی</div>
+        <div class="product-location">📍 قندهار</div>
+        <div class="product-desc">کاپشن گرم مردانه، مناسب فصل زمستان</div>
+        <button class="buy-button" onclick="buyProduct('کاپشن زمستانی', '۸,۰۰۰ افغانی', 'قندهار')">💬 تماس با فروشنده</button>
+      </div>
+
+      <div class="product-card" data-city="nangarhar">
+        <div class="product-image">👞</div>
+        <div class="product-title">کفش رسمی مردانه</div>
+        <div class="product-price">قیمت: ۶,۵۰۰ افغانی</div>
+        <div class="product-location">📍 ننگرهار</div>
+        <div class="product-desc">کفش چرمی مردانه، مناسب محیط کار</div>
+        <button class="buy-button" onclick="buyProduct('کفش رسمی مردانه', '۶,۵۰۰ افغانی', 'ننگرهار')">💬 تماس با فروشنده</button>
+      </div>
+
+      <div class="product-card" data-city="ghazni">
+        <div class="product-image">🕶️</div>
+        <div class="product-title">عینک آفتابی</div>
+        <div class="product-price">قیمت: ۲,۰۰۰ افغانی</div>
+        <div class="product-location">📍 غزنی</div>
+        <div class="product-desc">عینک آفتابی مردانه، محافظت UV</div>
+        <button class="buy-button" onclick="buyProduct('عینک آفتابی', '۲,۰۰۰ افغانی', 'غزنی')">💬 تماس با فروشنده</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

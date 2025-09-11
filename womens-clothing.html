@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لباس زنانه - بازار افغانستان</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .product-card {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 12px;
+      padding: 20px;
+      backdrop-filter: blur(8px);
+      transition: transform 0.3s ease;
+      margin-bottom: 20px;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      background: rgba(255,255,255,0.15);
+    }
+
+    .buy-button {
+      background: linear-gradient(145deg, #E91E63, #C2185B);
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      margin-top: 10px;
+      transition: all 0.3s ease;
+    }
+
+    .buy-button:hover {
+      background: linear-gradient(145deg, #C2185B, #E91E63);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(233, 30, 99, 0.4);
+    }
+
+    /* Fluid shapes styling */
+    .circle-item {
+      background: linear-gradient(135deg, 
+        rgba(233, 30, 99, 0.9) 0%,
+        rgba(156, 39, 176, 0.8) 25%,
+        rgba(103, 58, 183, 0.7) 50%,
+        rgba(63, 81, 181, 0.8) 75%,
+        rgba(33, 150, 243, 0.9) 100%);
+      border-radius: 60% 40% 30% 70%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* دکمه بازگشت */
+    .back-button {
+      position: fixed;
+      top: 80px;
+      left: 15px;
+      padding: 10px 15px;
+      background: linear-gradient(145deg, rgba(255,255,255,0.2), rgba(255,255,255,0.1));
+      border: 2px solid rgba(255,255,255,0.3);
+      border-radius: 25px;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      transition: all 0.3s ease;
+      backdrop-filter: blur(8px);
+      z-index: 998;
+      font-size: 14px;
+    }
+
+    .back-button:hover {
+      background: linear-gradient(145deg, rgba(255,255,255,0.3), rgba(255,255,255,0.2));
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.4);
+    }
+  </style>
+</head>
+<body>
+
+  <button onclick="window.location.href='index.html'" class="back-button">⬅️ بازگشت</button>
+
+  <div class="top-tools">
+    <button onclick="toggleLanguage()">🌐 زبان</button>
+    <button onclick="toggleTheme()">🌙 حالت</button>
+  </div>
+
+  <div class="section-box">
+    <h2>👗 لباس زنانه</h2>
+    <p>جدیدترین مدل‌های لباس زنانه با طراحی زیبا</p>
+    
+    <div class="products-grid">
+      <div class="product-card" data-city="kabul">
+        <div class="product-image">👗</div>
+        <div class="product-title">لباس مجلسی زنانه</div>
+        <div class="product-price">قیمت: ۱۲,۰۰۰ افغانی</div>
+        <div class="product-location">📍 کابل</div>
+        <div class="product-desc">لباس شب زیبا و شیک، مناسب مهمانی‌ها</div>
+        <button class="buy-button" onclick="buyProduct('لباس مجلسی زنانه', '۱۲,۰۰۰ افغانی', 'کابل')">💬 تماس با فروشنده</button>
+      </div>
+
+      <div class="product-card" data-city="herat">
+        <div class="product-image">👚</div>
+        <div class="product-title">بلوز زنانه</div>
+        <div class="product-price">قیمت: ۳,۰۰۰ افغانی</div>
+        <div class="product-location">📍 هرات</div>
+        <div class="product-desc">بلوز نخی زنانه، رنگ‌های متنوع</div>
+        <button class="buy-button" onclick="buyProduct('بلوز زنانه', '۳,۰۰۰ افغانی', 'هرات')">💬 تماس با فروشنده</button>
+      </div>
+
+      <div class="product-card" data-city="mazar">
+        <div class="product-image">🧣</div>
+        <div class="product-title">روسری ابریشمی</div>
+        <div class="product-price">قیمت: ۱,۸۰۰ افغانی</div>
+        <div class="product-location">📍 مزار شریف</div>
+        <div class="product-desc">روسری ابریشمی با طرح‌های زیبا</div>
+        <button class="buy-button" onclick="buyProduct('روسری ابریشمی', '۱,۸۰۰ افغانی', 'مزار شریف')">💬 تماس با فروشنده</button>
+      </div>
+
+      <div class="product-card" data-city="kandahar">
+        <div class="product-image">👠</div>
+        <div class="product-title">کفش مجلسی زنانه</div>
+        <div class="product-price">قیمت: ۵,۵۰۰ افغانی</div>
+        <div class="product-location">📍 قندهار</div>
+        <div class="product-desc">کفش پاشنه بلند، راحت و زیبا</div>
+        <button class="buy-button" onclick="buyProduct('کفش مجلسی زنانه', '۵,۵۰۰ افغانی', 'قندهار')">💬 تماس با فروشنده</button>
+      </div>
+
+      <div class="product-card" data-city="nangarhar">
+        <div class="product-image">👜</div>
+        <div class="product-title">کیف دستی زنانه</div>
+        <div class="product-price">قیمت: ۴,۰۰۰ افغانی</div>
+        <div class="product-location">📍 ننگرهار</div>
+        <div class="product-desc">کیف چرمی زنانه با طراحی مدرن</div>
+        <button class="buy-button" onclick="buyProduct('کیف دستی زنانه', '۴,۰۰۰ افغانی', 'ننگرهار')">💬 تماس با فروشنده</button>
+      </div>
+
+      <div class="product-card" data-city="ghazni">
+        <div class="product-image">💄</div>
+        <div class="product-title">ست آرایشی کامل</div>
+        <div class="product-price">قیمت: ۶,۰۰۰ افغانی</div>
+        <div class="product-location">📍 غزنی</div>
+        <div class="product-desc">مجموعه کامل لوازم آرایشی باکیفیت</div>
+        <button class="buy-button" onclick="buyProduct('ست آرایشی کامل', '۶,۰۰۰ افغانی', 'غزنی')">💬 تماس با فروشنده</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

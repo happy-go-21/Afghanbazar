@@ -1,0 +1,257 @@
+
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <title>پیام‌های من | بازار افغانستان</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Tahoma', sans-serif;
+      direction: rtl;
+      color: #f0f0f0;
+      padding: 20px;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+    }
+
+    .top-tools {
+      position: fixed;
+      top: 15px;
+      left: 15px;
+      display: flex;
+      gap: 8px;
+      z-index: 999;
+    }
+
+    .top-tools button {
+      padding: 8px 14px;
+      border: none;
+      border-radius: 20px;
+      background-color: rgba(255,255,255,0.2);
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      transition: all 0.3s ease;
+    }
+
+    .top-tools button:hover {
+      background-color: rgba(255,255,255,0.4);
+    }
+
+    .section-box {
+      background-color: rgba(255, 255, 255, 0.1);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      padding: 20px;
+      margin-bottom: 30px;
+      backdrop-filter: blur(8px);
+    }
+
+    .section-box h2 {
+      margin-top: 0;
+      color: #ffffff;
+      font-size: 22px;
+      border-bottom: 1px solid rgba(255,255,255,0.3);
+      padding-bottom: 10px;
+    }
+
+    .nav-bar {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 768px) {
+      .nav-bar {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 3px;
+      }
+      
+      .nav-bar a {
+        padding: 6px 4px;
+        font-size: 10px;
+        text-align: center;
+      }
+    }
+
+    .nav-bar a {
+      text-decoration: none;
+      font-weight: bold;
+      color: #ffffff;
+      padding: 8px 5px;
+      border-radius: 6px;
+      background-color: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.3);
+      box-shadow: 2px 2px 6px rgba(0,0,0,0.2);
+      transition: all 0.3s ease;
+      font-size: 11px;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-bar a:hover {
+      background-color: #ffffff;
+      color: #6a11cb;
+      border-color: #ffffff;
+    }
+
+    .message-item {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 15px;
+      transition: all 0.3s ease;
+    }
+
+    .message-item:hover {
+      background: rgba(255,255,255,0.15);
+      transform: translateY(-2px);
+    }
+
+    .message-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-weight: bold;
+    }
+
+    .message-content {
+      background: rgba(255,255,255,0.05);
+      padding: 15px;
+      border-radius: 6px;
+      margin: 10px 0;
+      line-height: 1.6;
+    }
+
+    .message-status {
+      font-size: 12px;
+      color: #ccc;
+      margin-top: 10px;
+    }
+
+    .no-messages {
+      text-align: center;
+      padding: 40px;
+      color: #ccc;
+      font-size: 16px;
+    }
+
+    body.dark-mode {
+      background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%, #3a3a3a 100%);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-tools">
+    <button onclick="history.back()">⬅️ بازگشت</button>
+    <button onclick="toggleLanguage()">🌐 زبان</button>
+    <button onclick="toggleTheme()">🌙 حالت</button>
+  </div>
+
+  <!-- منوی اصلی -->
+  <div class="section-box">
+    <h2>منوی اصلی</h2>
+    <div class="nav-bar">
+      <a href="index.html">🏠 خانه</a>
+      <a href="post.html">📝 ثبت آگهی</a>
+      <a href="login.html">🔐 ورود / ثبت‌نام</a>
+      <a href="about.html">ℹ️ درباره ما</a>
+      <a href="contact.html">📞 تماس با ما</a>
+      <a href="privacy.html">📜 قوانین و حریم خصوصی</a>
+      <a href="feedback.html">💬 ارسال نظرات</a>
+      <a href="products.html">🛍️ محصولات</a>
+    </div>
+  </div>
+
+  <h1 style="text-align: center; color: #ffffff; font-size: 28px; margin: 40px 0;">پیام‌های ارسالی من</h1>
+  
+  <div class="section-box">
+    <h2>پیام‌های شما به فروشندگان</h2>
+    <div id="messagesContainer">
+      <!-- پیام‌ها اینجا نمایش داده می‌شوند -->
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    // Load and display user messages
+    function loadUserMessages() {
+      const messagesContainer = document.getElementById('messagesContainer');
+      const messages = JSON.parse(localStorage.getItem('buyer_messages') || '[]');
+      
+      if (messages.length === 0) {
+        messagesContainer.innerHTML = `
+          <div class="no-messages">
+            <p>شما هنوز پیامی ارسال نکرده‌اید</p>
+            <p>با کلیک بر روی دکمه "خرید / پیام" در آگهی‌ها می‌توانید با فروشندگان ارتباط برقرار کنید</p>
+          </div>
+        `;
+        return;
+      }
+
+      let html = '';
+      messages.reverse().forEach((message, index) => {
+        const date = new Date(message.timestamp).toLocaleDateString('fa-IR');
+        const time = new Date(message.timestamp).toLocaleTimeString('fa-IR');
+        
+        html += `
+          <div class="message-item">
+            <div class="message-header">
+              <span style="color: #4CAF50;">پیام شماره ${messages.length - index}</span>
+              <span style="color: #ff9800;">${date} - ${time}</span>
+            </div>
+            <div style="margin: 8px 0;">
+              <strong>محصول:</strong> محصول شماره ${message.productId}
+            </div>
+            <div style="margin: 8px 0;">
+              <strong>نام شما:</strong> ${message.buyerName}
+            </div>
+            <div style="margin: 8px 0;">
+              <strong>شماره تماس:</strong> ${message.buyerPhone}
+            </div>
+            <div class="message-content">
+              <strong>پیام شما:</strong><br>
+              ${message.message}
+            </div>
+            <div class="message-status">
+              <span style="color: #4CAF50;">✓ پیام ارسال شده</span>
+              <span style="margin-right: 20px;">فروشنده به زودی با شما تماس خواهد گرفت</span>
+            </div>
+          </div>
+        `;
+      });
+
+      messagesContainer.innerHTML = html;
+    }
+
+    // Check if user is logged in
+    function checkLogin() {
+      const authToken = localStorage.getItem('auth_token');
+      if (!authToken) {
+        alert('لطفاً ابتدا وارد شوید');
+        window.location.href = 'login.html';
+        return false;
+      }
+      return true;
+    }
+
+    // Initialize page
+    document.addEventListener('DOMContentLoaded', function() {
+      if (checkLogin()) {
+        loadUserMessages();
+      }
+    });
+  </script>
+
+</body>
+</html>
