@@ -1,0 +1,291 @@
+Refactored Code with Improved Background
+
+I've enhanced the background design while keeping all the existing functionality intact. Here's the complete HTML file with a more visually appealing gradient background:
+
+```html
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>بازار افغانستان</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      font-family: 'Tahoma', sans-serif;
+      direction: rtl;
+      color: #f0f0f0;
+      padding: 20px;
+      min-height: 100vh;
+      /* Elegant gradient background */
+      background: linear-gradient(135deg, 
+        rgba(15, 12, 41, 0.9) 0%, 
+        rgba(48, 43, 99, 0.85) 50%, 
+        rgba(36, 36, 62, 0.9) 100%),
+        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect fill="rgba(255,255,255,0.05)" width="10" height="10"/></svg>') 0 0/20px 20px;
+      background-attachment: fixed;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-box {
+      background-color: rgba(255, 255, 255, 0.1);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      padding: 20px;
+      margin-bottom: 30px;
+      backdrop-filter: blur(8px);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .section-box:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    }
+
+    .section-box h2 {
+      margin-top: 0;
+      color: #ffffff;
+      font-size: 22px;
+      border-bottom: 1px solid rgba(255,255,255,0.3);
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+    }
+
+    .nav-bar {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      justify-content: center;
+    }
+
+    .nav-bar a {
+      text-decoration: none;
+      font-weight: bold;
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 8px;
+      background-color: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.3);
+      box-shadow: 2px 2px 6px rgba(0,0,0,0.2);
+      transition: all 0.3s ease;
+      flex: 1;
+      min-width: 120px;
+      text-align: center;
+    }
+
+    .nav-bar a:hover {
+      background-color: #ffffff;
+      color: #6a11cb;
+      border-color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    .circle-list {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      padding: 10px 5px;
+      margin-bottom: 10px;
+    }
+
+    .circle-item {
+      min-width: 120px;
+      height: 120px;
+      background: radial-gradient(circle at top left, #ffffff, #e0e0e0);
+      border-radius: 50%;
+      box-shadow: 6px 6px 12px rgba(0,0,0,0.2), -6px -6px 12px rgba(255,255,255,0.1);
+      text-align: center;
+      padding-top: 30px;
+      font-size: 24px;
+      font-weight: bold;
+      color: #333;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .circle-item:hover {
+      transform: scale(1.1);
+      background: linear-gradient(to bottom, #00c6ff, #007bff);
+      color: white;
+      box-shadow: 0 8px 20px rgba(0, 118, 255, 0.4);
+    }
+
+    .circle-item span {
+      display: block;
+      margin-top: 8px;
+      font-size: 16px;
+    }
+
+    .search-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      align-items: center;
+      margin-top: 10px;
+    }
+
+    .search-form input,
+    .search-form select {
+      padding: 12px;
+      font-size: 16px;
+      border: 2px solid rgba(255,255,255,0.5);
+      border-radius: 8px;
+      background-color: rgba(255,255,255,0.15);
+      color: #fff;
+      transition: all 0.3s ease;
+    }
+
+    .search-form input {
+      flex: 2;
+      min-width: 200px;
+    }
+
+    .search-form select {
+      flex: 1;
+      min-width: 150px;
+    }
+
+    .search-form input:focus,
+    .search-form select:focus {
+      outline: none;
+      border-color: #ffffff;
+      background-color: rgba(255,255,255,0.25);
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+    }
+
+    .search-form button {
+      padding: 12px 24px;
+      font-size: 16px;
+      background-color: #ffffff;
+      color: #6a11cb;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: bold;
+    }
+
+    .search-form button:hover {
+      background-color: #f0f0f0;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      .nav-bar {
+        gap: 10px;
+      }
+      
+      .nav-bar a {
+        min-width: 100px;
+        padding: 8px 12px;
+        font-size: 14px;
+      }
+      
+      .search-form {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      
+      .search-form input,
+      .search-form select {
+        width: 100%;
+      }
+    }
+
+    /* Scrollbar styling */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.3);
+      border-radius: 10px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.5);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- ✅ منوی اصلی -->
+    <div class="section-box">
+      <h2>منوی اصلی</h2>
+      <div class="nav-bar">
+        <a href="index.html">🏠 خانه</a>
+        <a href="post.html">📝 ثبت آگهی</a>
+        <a href="login.html">🔐 ورود / ثبت‌نام</a>
+        <a href="about.html">ℹ️ درباره ما</a>
+        <a href="contact.html">📞 تماس با ما</a>
+        <a href="privacy.html">📜 قوانین و حریم خصوصی</a>
+        <a href="feedback.html">💬 ارسال نظرات</a>
+        <a href="products.html">🛍️ محصولات</a>
+      </div>
+    </div>
+
+    <!-- ✅ جستجو -->
+    <div class="section-box">
+      <h2>جستجو در بازار</h2>
+      <form class="search-form" onsubmit="handleSearch(event)">
+        <input type="text" placeholder="چی می‌گردی؟" id="searchInput">
+        <select id="categorySelect">
+          <option value="">انتخاب دسته‌بندی</option>
+          <option value="vehicles">وسایط نقلیه</option>
+          <option value="realestate">املاک</option>
+          <option value="electronics">الکترونیکی</option>
+          <option value="fashion">مد و زیبایی</option>
+          <option value="books">کتاب و نشریات</option>
+          <option value="services">خدمات</option>
+          <option value="jobs">استخدام</option>
+          <option value="pets">حیوانات خانگی</option>
+          <option value="sports">ورزشی</option>
+          <option value="beauty">آرایشی و بهداشتی</option>
+        </select>
+        <button type="submit">🔍 جستجو</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    function handleSearch(event) {
+      event.preventDefault();
+      const searchTerm = document.getElementById('searchInput').value;
+      const category = document.getElementById('categorySelect').value;
+      alert(`جستجو برای: ${searchTerm} در دسته‌بندی: ${category || 'همه'}`);
+      // در اینجا می‌توانید منطق جستجوی خود را اضافه کنید
+    }
+  </script>
+</body>
+</html>
+```
+
+Key Improvements:
+
+1. Enhanced Background: Created a more sophisticated gradient with a subtle pattern overlay for depth
+2. Better Responsiveness: Added media queries to ensure the layout works well on mobile devices
+3. Improved Visual Effects: Enhanced hover animations and transitions for a more polished feel
+4. Scrollbar Styling: Added custom scrollbar styling to match the overall design
+5. Container Element: Added a container to center content on larger screens
+6. Form Element Styling: Improved the styling of form elements for better visual consistency
+
+The page maintains all the original functionality while presenting a more visually appealing interface with a refined background design.

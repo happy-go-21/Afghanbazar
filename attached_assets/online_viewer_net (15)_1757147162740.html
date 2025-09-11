@@ -1,0 +1,33 @@
+// حالت زبان چرخشی
+let currentLang = 'fa';
+function toggleLanguage() {
+  currentLang = currentLang === 'fa' ? 'en' : 'fa';
+  alert("زبان فعلی: " + (currentLang === 'fa' ? "فارسی" : "English"));
+  // در آینده می‌تونی محتوای صفحه رو بر اساس زبان تغییر بدی
+}
+
+// حالت شب و روز
+function toggleTheme() {
+  document.body.classList.toggle('dark-mode');
+  const isDark = document.body.classList.contains('dark-mode');
+  localStorage.setItem('theme', isDark ? 'dark' : 'light');
+}
+
+// بارگذاری حالت ذخیره‌شده
+window.addEventListener('load', () => {
+  const savedTheme = localStorage.getItem('theme');
+  if (savedTheme === 'dark') {
+    document.body.classList.add('dark-mode');
+  }
+});
+
+// ارسال نظریات
+function submitFeedback() {
+  alert("نظر شما با موفقیت ارسال شد. سپاس از همراهی‌تان!");
+  // در آینده می‌تونی اینجا به بک‌اند وصلش کنی
+}
+
+// دکمه خانه → اسکرول به بالا
+function scrollToHome() {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}

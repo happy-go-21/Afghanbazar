@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <title>بازار افغانستان</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Tahoma', sans-serif;
+      direction: rtl;
+      color: #f0f0f0;
+      padding: 20px;
+      min-height: 100vh;
+      /* گرادیان زیبا با رنگ‌های تیره */
+      background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+    }
+
+    .section-box {
+      background-color: rgba(255, 255, 255, 0.1);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      padding: 20px;
+      margin-bottom: 30px;
+      backdrop-filter: blur(8px);
+    }
+
+    .section-box h2 {
+      margin-top: 0;
+      color: #ffffff;
+      font-size: 22px;
+      border-bottom: 1px solid rgba(255,255,255,0.3);
+      padding-bottom: 10px;
+    }
+
+    .nav-bar {
+      display: flex;
+      gap: 25px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .nav-bar a {
+      text-decoration: none;
+      font-weight: bold;
+      color: #ffffff;
+      padding: 8px 14px;
+      border-radius: 8px;
+      background-color: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.3);
+      box-shadow: 2px 2px 6px rgba(0,0,0,0.2);
+      transition: all 0.3s ease;
+    }
+
+    .nav-bar a:hover {
+      background-color: #ffffff;
+      color: #6a11cb;
+      border-color: #ffffff;
+    }
+
+    .circle-list {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      padding-top: 10px;
+    }
+
+    .circle-item {
+      min-width: 120px;
+      height: 120px;
+      background: radial-gradient(circle at top left, #ffffff, #e0e0e0);
+      border-radius: 50%;
+      box-shadow: 6px 6px 12px #d1d1d1, -6px -6px 12px #ffffff;
+      text-align: center;
+      padding-top: 30px;
+      font-size: 24px;
+      font-weight: bold;
+      color: #333;
+      transition: transform 0.3s;
+    }
+
+    .circle-item:hover {
+      transform: scale(1.1);
+      background: linear-gradient(to bottom, #00c6ff, #007bff);
+      color: white;
+    }
+
+    .circle-item span {
+      display: block;
+      margin-top: 8px;
+      font-size: 16px;
+    }
+
+    .search-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      align-items: center;
+      margin-top: 10px;
+    }
+
+    .search-form input {
+      flex: 2;
+      padding: 10px;
+      font-size: 16px;
+      border: 2px solid #ffffff;
+      border-radius: 8px;
+      background-color: rgba(255,255,255,0.2);
+      color: #fff;
+    }
+
+    .search-form select {
+      flex: 1;
+      padding: 10px;
+      font-size: 16px;
+      border: 2px solid #ffffff;
+      border-radius: 8px;
+      background-color: rgba(255,255,255,0.2);
+      color: #fff;
+    }
+
+    .search-form button {
+      padding: 10px 20px;
+      font-size: 16px;
+      background-color: #ffffff;
+      color: #6a11cb;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .search-form button:hover {
+      background-color: #f0f0f0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ✅ منوی اصلی -->
+  <div class="section-box">
+    <h2>منوی اصلی</h2>
+    <div class="nav-bar">
+      <a href="index.html">🏠 خانه</a>
+      <a href="post.html">📝 ثبت آگهی</a>
+      <a href="login.html">🔐 ورود / ثبت‌نام</a>
+      <a href="about.html">ℹ️ درباره ما</a>
+      <a href="contact.html">📞 تماس با ما</a>
+      <a href="privacy.html">📜 قوانین و حریم خصوصی</a>
+      <a href="feedback.html">💬 ارسال نظرات</a>
+      <a href="products.html">🛍️ محصولات</a>
+    </div>
+  </div>
+
+  <!-- ✅ جستجو -->
+  <div class="section-box">
+    <h2>جستجو در بازار</h2>
+    <form class="search-form" onsubmit="handleSearch(event)">
+      <input type="text" placeholder="چی می‌گردی؟" id="searchInput">
+      <select id="categorySelect">
+        <option value="">انتخاب دسته‌بندی</option>
+        <option value="vehicles">وسایط نقلیه</option>
+        <option value="realestate">املاک</option>
+        <option value="electronics">الکترونیکی</option>
+        <option value="fashion">مد و زیبایی</option>
+        <option value="books">کتاب و نشریات</option>
+        <option value="services">خدمات</option>
+        <option value="jobs">استخدام</option>
+        <option value="pets">حیوانات خانگی</option>
+        <option value="sports">ورزشی</option>
+        <option value="beauty">آرایشی و بهداشتی</option>
+      </select>
+      <button type="submit">🔍 جستجو</button>
+    </form>
+  </div>
+
+  <script>
+    function handleSearch(event) {
+      event.preventDefault();
+      const searchTerm = document.getElementById('searchInput').value;
+      const category = document.getElementById('categorySelect').value;
+      alert(`جستجو برای: ${searchTerm} در دسته‌بندی: ${category || 'همه'}`);
+      // در اینجا می‌توانید منطق جستجوی خود را اضافه کنید
+    }
+
+    function searchCategory(category) {
+      alert(`جستجوی دسته‌بندی: ${category}`);
+      // در اینجا می‌توانید منطق جستجو بر اساس دسته‌بندی را اضافه کنید
+    }
+
+    function searchCity(city) {
+      alert(`جستجوی شهر: ${city}`);
+      // در اینجا می‌توانید منطق جستجو بر اساس شهر را اضافه کنید
+    }
+  </script>
+
+  <!-- ✅ دسته‌بندی‌ها -->
+  <div class="section-box">
+    <h2>همه دسته‌بندی‌ها</h2>
+    <div class="circle-list">
+      <div class="circle-item" onclick="window.location.href='vehicles.html'">🚗<span>وسایط نقلیه</span></div>
+      <div class="circle-item" onclick="window.location.href='realestate.html'">🏠<span>املاک</span></div>
+      <div class="circle-item" onclick="window.location.href='electronics.html'">📱<span>الکترونیکی</span></div>
+      <div class="circle-item" onclick="window.location.href='fashion.html'">👗<span>مد و زیبایی</span></div>
+      <div class="circle-item" onclick="window.location.href='books.html'">📚<span>آموزش</span></div>
+      <div class="circle-item" onclick="window.location.href='kids.html'">🧸<span>لوازم کودک</span></div>
+      <div class="circle-item" onclick="searchCategory('home')">🛋️<span>لوازم خانگی</span></div>
+      <div class="circle-item" onclick="searchCategory('jobs')">💼<span>استخدام</span></div>
+      <div class="circle-item" onclick="searchCategory('services')">🛠️<span>خدمات</span></div>
+      <div class="circle-item" onclick="searchCategory('pets')">🐶<span>حیوانات</span></div>
+      <div class="circle-item" onclick="searchCategory('games')">🎮<span>سرگرمی</span></div>
+      <div class="circle-item" onclick="searchCategory('sports')">⚽<span>ورزشی</span></div>
+    </div>
+  </div>
+
+  <!-- شهرهای افغانستان -->
+  <div class="section-box">
+    <h2>شهرهای افغانستان</h2>
+    <div class="circle-list">
+      <div class="circle-item" onclick="searchCity('kabul')">🏛️<span>کابل</span></div>
+      <div class="circle-item" onclick="searchCity('herat')">🕌<span>هرات</span></div>
+      <div class="circle-item" onclick="searchCity('mazar')">🏺<span>مزار شریف</span></div>
+      <div class="circle-item" onclick="searchCity('kandahar')">🏜️<span>قندهار</span></div>
+      <div class="circle-item" onclick="searchCity('jalalabad')">🏔️<span>جلال‌آباد</span></div>
+      <div class="circle-item" onclick="searchCity('ghazni')">🏰<span>غزنی</span></div>
+      <div class="circle-item" onclick="searchCity('bamyan')">⛰️<span>بامیان</span></div>
+      <div class="circle-item" onclick="searchCity('farah')">🌾<span>فراه</span></div>
+      <div class="circle-item" onclick="searchCity('kunduz')">🌿<span>کندز</span></div>
+      <div class="circle-item" onclick="searchCity('badakhshan')">🏔️<span>بدخشان</span></div>
+    </div>
+  </div>
+
+</body>
+</html>
